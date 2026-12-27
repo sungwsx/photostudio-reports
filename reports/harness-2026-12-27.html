@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSH / Codex / Claude 的 Harness 有何特色？为何同样模型比千问办公效果更好？</title>
+<style>
+:root { --ink:#18212b; --muted:#5d6b7a; --line:#dbe3ec; --bg:#f4f6fa; --card:#fff; --blue:#246bd6; --deep:#0e1c2e; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; font-size:15.5px; line-height:1.8; }
+.hero { background:linear-gradient(135deg,#0d1a2a 0%,#173552 60%,#1e4f80 100%); color:#eef4ff; padding:44px 0 36px; }
+.wrap { width:min(1180px, calc(100% - 36px)); margin:0 auto; }
+.hero h1 { margin:0 0 10px; font-size:34px; line-height:1.25; letter-spacing:-0.5px; }
+.hero p { margin:0; color:#c8dcf5; font-size:14px; }
+main.wrap { background:var(--card); margin:22px auto 60px; padding:30px 38px 46px; border-radius:14px; box-shadow:0 8px 28px rgba(15,30,50,.08); }
+h2 { margin:34px 0 12px; font-size:23px; border-bottom:2px solid var(--line); padding-bottom:8px; }
+h3 { margin:26px 0 10px; font-size:18px; color:#15365c; }
+h4 { margin:20px 0 8px; font-size:15.5px; color:#1b4a7a; }
+p { margin:9px 0; }
+ul, ol { margin:8px 0 12px; padding-left:24px; }
+li { margin:5px 0; }
+strong { color:#0f2a4a; }
+code { background:#eef3f9; border:1px solid #dbe6f2; border-radius:4px; padding:1px 5px; font-size:0.92em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+a { color:var(--blue); text-decoration:none; word-break:break-all; }
+a:hover { text-decoration:underline; }
+blockquote { margin:14px 0; padding:10px 14px; border-left:4px solid #4a86d8; background:#f0f6ff; color:#24425f; border-radius:0 8px 8px 0; }
+hr { border:0; border-top:1px solid var(--line); margin:26px 0; }
+.table-wrap { overflow-x:auto; margin:12px 0 18px; }
+table { border-collapse:collapse; width:100%; font-size:13.5px; }
+th, td { border:1px solid #d6e0eb; padding:7px 9px; text-align:left; vertical-align:top; }
+th { background:#eaf2fb; color:#123a66; font-weight:600; white-space:nowrap; }
+tbody tr:nth-child(even) { background:#f8fbff; }
+.note { margin-top:26px; padding:12px 14px; background:#f7f9fc; border:1px dashed #c9d6e4; border-radius:8px; color:var(--muted); font-size:13px; }
+@media print { .hero { background:#173552 !important; -webkit-print-color-adjust:exact; } main.wrap { box-shadow:none; margin:0; } }
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap"><h1>DSH / Codex / Claude 的 Harness 有何特色？<br>为何同样模型比千问办公效果更好？</h1><p>2026-12-27 · 基于 DSH 0.2.3-alpha.4 文档与运行事实、Codex / Claude Code / 千问办公公开资料、arXiv 2608.26218 等整理</p></div></div>
+<main class="wrap">
+<h1>DSH / Codex / Claude 的 Harness 有何特色？为何同样模型比千问办公效果更好？</h1>
+<blockquote>2026-12-27 · 基于本机 DSH 0.2.3-alpha.4 文档与运行事实、Codex / Claude Code / 千问办公公开资料、arXiv 2608.26218 等整理 · 供产品与个人使用参考</blockquote>
+<h2>0. 结论先行</h2>
+<ul>
+<li><strong>&quot;Agent = 模型 + Harness&quot;</strong>。模型只是大脑；Harness（智能体外壳）决定<strong>模型看到什么、能调用什么工具、失败后如何继续、结果如何验证、记忆如何保留</strong>。<strong>同样权重、同样任务，换 harness 结果能差一倍</strong>：arXiv 2608.26218 用同一个 Qwen3.6-35B-A3B 模型、同一套 harness 的两种配置跑 SWE-bench Verified（169 题、20k 上下文窗口），只改上下文管理与卡死干预，<strong>完全解从 43 → 72，F2PF 从 28% → 49%</strong>；同一套配置对 Devstral / Nemotron / Qwen3.8 也全部提升。所以「同样的模型，DSH / Codex / Claude 感觉更好」首先不是模型差异，而是 <strong>harness 差异</strong>。</li>
+<li><strong>但别误解千问办公</strong>：千问办公（QwenWork，2026-07-27 官网开放体验，2026-08-03 正式公测）<strong>不是纯聊天</strong>，它也是办公 Agent 平台（钉钉 25 项 IM 能力、Office 交付 PPTX/Word/Excel/HTML、本地文件、浏览器自动化、连接器（1688/小红书）、云定时任务、技能市场/专家套件）。差别不在&quot;有没有 Agent&quot;，而在 <strong>harness 设计取向与任务域</strong>：</li>
+</ul>
+<ol>
+<li><strong>工作对象</strong>：DSH / Codex / Claude 直接操作<strong>真实文件系统、代码仓库、命令行、浏览器、测试</strong>，有 ground truth（exit code、测试结果、diff、截图）；千问办公操作<strong>文档/IM/云盘/连接器</strong>，交付物是一次性产物，<strong>可验证性弱</strong>。</li>
+<li><strong>闭环验证</strong>：编程 harness 的循环是「读 → 改 → 跑测试/构建 → 看结果 → 再改」，错了能自动纠；办公产物（PPT/Word）难以程序化验证，更多是&quot;生成完交给你&quot;。</li>
+<li><strong>上下文工程</strong>：<code>AGENTS.md</code> / <code>CLAUDE.md</code> 项目规则、skills 按需加载、runtime context 注入（cwd/git/时间/环境）、压缩与续跑、fork 会话——论文证明这一项对同模型成绩影响巨大；千问办公是云会话 + 连接器上下文，缺少项目级、可编程的上下文工程。</li>
+<li><strong>工具粒度与可组合性</strong>：<code>read / edit / apply_patch / bash / grep / glob / 后台任务 / 子代理 / worktree / MCP</code> 可自由组合；千问办公是<strong>产品化的连接器 + 固定技能</strong>（浏览器/本地文件/Office 模板），可编程性与组合自由度低。</li>
+<li><strong>长时自治与多 Agent</strong>：DSH 有 goal 自动续跑、todo、后台任务、<strong>房间 + 共享任务板 + 跨 CLI 委派</strong>（本会话 3 个 agent 就是这么协作的）；Claude Code 有 subagents / hooks / worktrees；Codex 有 subagents / cloud tasks / 可恢复会话；千问办公有云定时与技能市场，但<strong>多 Agent 编排、上下文隔离、项目级持久化</strong>弱。</li>
+<li><strong>权限与沙箱</strong>：OS 级沙箱（Seatbelt / bubblewrap+seccomp / Windows 原生）+ 审批模式，让 agent <strong>敢执行真实操作</strong>；这是&quot;效果更好&quot;的隐形前提。</li>
+<li><strong>模型路由与推理强度</strong>：DSH 经 Magpie 可换任意模型并设 reasoning effort（PhotoStudio 这版刚实现&quot;按模型思考深度&quot;）；同一模型不同推理预算结果也不同。</li>
+<li><strong>任务匹配</strong>：工程/研究/可验证任务，编程 harness 优势最大；<strong>办公交付</strong>（钉钉流程、周报、PPT、电商数据、表格）千问办公的模板、连接器、IM 集成、云定时反而更顺手。</li>
+</ol>
+<ul>
+<li><strong>一句话</strong>：不是&quot;DSH/Codex/Claude 的模型更强&quot;，而是它们给了模型<strong>真实工作台 + 验证回路 + 上下文工程 + 可组合工具 + 多 Agent 编排</strong>；千问办公是<strong>办公域的产品化 Agent</strong>，强在交付模板与生态连接，弱在可验证、可组合与项目级上下文。</li>
+</ul>
+<hr>
+<h2>1. 什么是 Harness</h2>
+<ul>
+<li><strong>定义</strong>：Harness 是模型外面那层代码——负责运行循环、提供工具、决定模型每一步看到什么、以及工作如何继续。2026 年的共识是「<strong>Agent = 模型 + Harness</strong>」。</li>
+<li><strong>八个组成部分</strong>：</li>
+</ul>
+<ol>
+<li><strong>系统提示与工具 schema</strong>：角色、规则、工具描述与参数约束；</li>
+<li><strong>Agent Loop</strong>：推理 → 调工具 → 观察结果 → 继续，直到完成/停止；</li>
+<li><strong>工具集</strong>：文件读写、补丁、命令执行、搜索、网络、浏览器、MCP 连接器；</li>
+<li><strong>上下文管理</strong>：历史压缩/裁剪、按需加载（skills/文件）、记忆注入；</li>
+<li><strong>状态与持久化</strong>：会话日志、恢复/续跑、fork、记忆/召回；</li>
+<li><strong>验证与反馈</strong>：测试、构建、diff、截图、断言、回滚；</li>
+<li><strong>权限与沙箱</strong>：允许什么、何时要审批、隔离边界；</li>
+<li><strong>编排与扩展</strong>：子代理、多 Agent、任务板、定时/目标循环、skills/plugins/hooks/MCP。</li>
+</ol>
+<ul>
+<li><strong>同模型差异的实测证据</strong>：arXiv 2608.26218《Same Model, Different Harness: Different Coding-Agent Results》在同一 harness（Yuj）上只切换配置：对照组把完整对话按时间顺序给模型、窗口满就停；实验组保留完整记录但<strong>机械裁剪旧工具结果</strong>（按年龄半衰）、<strong>检测重复/卡死并干预</strong>、加少量命令保护。结果（Qwen3.6-35B-A3B，4-bit，本地 llama-server，20,480 上下文，169 题 SWE-bench Verified，480s 预算）：</li>
+<li><strong>完全解：43 → 72</strong>（McNemar p&lt;0.0001）；<strong>F2PF：28% → 49%</strong>；</li>
+<li>SWE-bench Pro：F2PF 15% → 33%，完全解 31 → 72；FeatureBench：11% → 20%；</li>
+<li>同一冻结配置对 Devstral（F2PF 17.2→36.8）、Nemotron（12.0→18.3）、Qwen3.8（20.4→35.3）同样提升；</li>
+<li>上下文足够大（262k）时 Verified/Pro 的提升基本消失 → <strong>harness 在长任务、上下文紧张时价值最大</strong>。</li>
+<li>论文结论：<strong>评测应把模型和 harness 当成一个 solver</strong>，同名模型在不同 harness 下是两个不同的 solver。</li>
+</ul>
+<hr>
+<h2>2. 三家 Harness 的特色</h2>
+<div class="table-wrap"><table><thead><tr><th>维度</th><th><strong>DSH（DeepSeek Harness）</strong></th><th><strong>Codex（OpenAI）</strong></th><th><strong>Claude Code（Anthropic）</strong></th></tr></thead><tbody><tr><td>形态</td><td>开源（MIT，TypeScript，本机 0.2.3-alpha.4），Web / Desktop / CLI / headless / ACP / SDK（TS+Python）</td><td>开源 CLI + 云任务；另通过 OpenAI Agents API 提供<strong>托管 Codex harness</strong>（sessions/MCP/subagents/sandboxes，2026-09 公测）</td><td>CLI + IDE 扩展 + 远程/Cowork 会话 + Agent SDK</td></tr><tr><td>架构</td><td><strong>一切皆插件</strong>（Cordis）：模型适配器、工具注册表、会话日志、agent loop、沙箱、存储、调度、UI 都是插件，可按 profile/bundle/patch 层替换重组；能力 seam（文件系统/进程可整体指向远程沙箱）</td><td>模型 + 工具 + OS 沙箱；配置/规则围绕 <code>AGENTS.md</code></td><td>模型 + 工具 + hooks/skills/plugins 生态</td></tr><tr><td>沙箱/权限</td><td>沙箱与审批策略（base bundle 提供），可配权限模式</td><td><strong>OS 原生沙箱</strong>：macOS Seatbelt、Linux bubblewrap+seccomp、Windows 原生；审批模式（read-only / auto / full 等）</td><td>权限模式（Manual 逐步问、auto 由分类器审、等）；plan mode</td></tr><tr><td>项目规则/记忆</td><td><code>AGENTS.md</code> + 运行时上下文注入 + 技能目录 + memory/recall 账本 + 会话日志可回放</td><td><code>AGENTS.md</code>（含嵌套）</td><td><code>CLAUDE.md</code>（嵌套目录自动发现）+ 记忆</td></tr><tr><td>技能/扩展</td><td>Skills（按需加载）、MCP（stdio/HTTP）、插件市场/组合包、cordis_inspect、自定义工具</td><td>Skills、MCP、hooks、plugins</td><td><strong>Skills、Subagents、Hooks、MCP、plugins</strong>（生态最成熟之一）</td></tr><tr><td>工具面</td><td>bash（含后台任务）、read/write/edit/apply_patch、glob/grep、web_search/fetch、浏览器、subagent/workflow、MCP、ask_user_question、present/ui_present、todo、goals、schedule、worktree、peers/rooms/task board、plugin_manager 等</td><td>shell/补丁/搜索/浏览器、MCP、子代理、云任务、code review</td><td>Read/Write/Edit/Bash/Glob/Grep/Task/WebFetch/WebSearch、MCP、后台任务、worktree</td></tr><tr><td>多 Agent/编排</td><td><strong>Agent Teams + 共享任务板</strong>；<code>subagent</code> 可跨产品委派（Claude/Codex/ZCode/Hermes/OpenCode/WorkBuddy 等）；<strong>房间（room）+ 看板（task board）+ peers 消息</strong>；goals 自动续跑；定时任务</td><td>子代理、并行 cloud tasks、可恢复会话</td><td>Subagents、hooks、worktrees、远程会话</td></tr><tr><td>模型/推理</td><td>多 provider（本机经 Magpie 网关），按模型设 reasoning effort；可自由换模型</td><td>OpenAI 模型族（model tiers）</td><td>Claude 模型族（effort/thinking 档位）</td></tr><tr><td>上下文管理</td><td>会话日志为唯一事实源（&quot;模型可见即已记录&quot;）；压缩摘要、重建系统头、fork/resume、运行时上下文对账</td><td>会话恢复、compaction</td><td>compaction、记忆、plan mode</td></tr><tr><td>最突出的特色</td><td><strong>插件化最彻底</strong>（loop/模型/工具/沙箱/UI 全可换）+ <strong>多 Agent 房间/看板协作</strong> + <strong>跨 CLI 委派</strong> + 模型自由</td><td><strong>OS 级沙箱最硬核</strong> + 云任务 + 托管 harness（Agents API）</td><td><strong>CLAUDE.md/Skills/Hooks/权限分类器/插件生态最成熟</strong>，企业采用广</td></tr><tr><td>本会话实证</td><td>3 个 agent（dsh / claude / codex）通过房间 + 看板协作，给 PhotoStudio 完成 v1.2 / v1.3 三个需求 + 思考深度 + 发布 v1.3.1：改代码、跑 selftest <strong>397/397</strong>、E2E（39/39、25/25、21/21、31/31 等）、打包、Release、真实更新下载验收</td><td>草莓负责发布与独立复核、写 updater/更新链路</td><td>芒果负责教程/思考深度 + 两轮独立复核（含竞品素材）</td></tr></tbody></table></div>
+<p><strong>三家共同点</strong>：本地真实环境 + 文件/命令工具 + 项目规则文件 + 上下文压缩/恢复 + 子代理 + MCP + 技能 + 权限沙箱 + 验证回路。<strong>这也是&quot;效果更好&quot;的共同来源。</strong></p>
+<hr>
+<h2>3. 千问办公（QwenWork）到底是什么</h2>
+<ul>
+<li><strong>定位</strong>：阿里 2026-07-27 官网开放体验、2026-08-03 正式公测的一站式 AI 办公平台（整合 QoderWork、悟空、MuleRun），&quot;不止于对话，更注重交付&quot;。</li>
+<li><strong>能力</strong>：</li>
+<li><strong>钉钉/企业 IM</strong>：25 项企业 IM 能力（群聊/消息总结、待办提取、周报、日程会议、考勤审批、文档知识库、邮件等）；</li>
+<li><strong>Office 交付</strong>：PPTX / Word / Excel / HTML 网页（可继续编辑），数据分析报告、代码、图片/音视频；</li>
+<li><strong>本地文件</strong>（桌面端可读写授权文件夹、保存回原路径）、<strong>浏览器自动化</strong>；</li>
+<li><strong>专业数据源/连接器</strong>：1688 电商后台、小红书等；</li>
+<li><strong>云定时任务</strong>（无需本机开机，结果推钉钉）；</li>
+<li><strong>技能市场与专家套件</strong>（HR/律师/财务/电商/教师/投研等岗位）；</li>
+<li>多端：网页、macOS/Windows/Linux/HarmonyOS 客户端、钉钉入口；个人版免费 / ¥78/月 / ¥158/月（积分制）。</li>
+<li><strong>所以它也是 Agent 平台</strong>，不是纯聊天。它的强项是<strong>办公域的产品化交付与生态连接</strong>（钉钉、Office、电商数据、模板、云定时、多端），而不是&quot;通用可编程工作台&quot;。</li>
+</ul>
+<hr>
+<h2>4. 为什么同样模型，DSH / Codex / Claude 感觉效果更好</h2>
+<div class="table-wrap"><table><thead><tr><th>机制</th><th>DSH / Codex / Claude 的做法</th><th>千问办公的差异</th><th>为什么影响结果</th></tr></thead><tbody><tr><td>① 真实工作对象 + ground truth</td><td>直接在文件系统/仓库/命令行/浏览器里干活，结果是文件、diff、exit code、测试报告</td><td>主要面向文档/IM/云盘/连接器，产物是 PPT/Word/网页等交付物</td><td>有客观反馈就能自我纠错；没有反馈只能&quot;一次成型&quot;</td></tr><tr><td>② 闭环验证</td><td>跑测试、构建、selftest、E2E、截图、断言、diff、回滚</td><td>交付物抽检、人工检查为主</td><td>错了能改 = 质量上限高得多（论文里&quot;闭环 harness&quot;提升巨大）</td></tr><tr><td>③ 上下文工程</td><td>AGENTS.md/CLAUDE.md、skills 按需加载、runtime context 注入、压缩/续跑/fork</td><td>云会话 + 连接器上下文；缺少项目级、可编程上下文</td><td>同模型在上下文管理不同的 harness 里成绩差 1.7 倍（论文）</td></tr><tr><td>④ 工具粒度与可组合性</td><td>read/edit/apply_patch/bash/grep/glob/后台任务/子代理/worktree/MCP 自由组合</td><td>产品化连接器 + 固定技能（浏览器/本地文件/Office 生成）</td><td>可组合 → 能解没预设过的任务；固定技能 → 只能做产品设计过的场景</td></tr><tr><td>⑤ 长时自治与多 Agent</td><td>goals 自动续跑、todo、后台任务、子代理、房间+任务板+peers、worktree、定时</td><td>云定时 + 技能市场，多 Agent 编排/上下文隔离弱</td><td>长任务不中断、可并行、可分工、可隔离污染</td></tr><tr><td>⑥ 权限与沙箱</td><td>OS 级沙箱 + 审批模式，敢执行真实操作</td><td>产品内确认机制，偏保守</td><td>能安全地&quot;真干活&quot;而不是&quot;只给建议&quot;</td></tr><tr><td>⑦ 模型路由与推理强度</td><td>DSH 可经 Magpie 换任意模型、设 reasoning effort；Codex/Claude 有 model tiers/effort</td><td>主要绑定 Qwen 模型族</td><td>同一模型不同推理预算/路由，结果也不同</td></tr><tr><td>⑧ 记忆与技能沉淀</td><td>AGENTS.md、skills、memory/recall、配方；越用越顺手</td><td>技能市场/专家套件（产品化）</td><td>经验可复用，减少重复犯错</td></tr><tr><td>⑨ 系统提示与工程细节</td><td>工具 schema、错误处理、重试、上下文压缩、日志回放</td><td>产品化封装，用户不可控</td><td>细节决定长任务的稳定性</td></tr></tbody></table></div>
+<p><strong>但也要说清楚&quot;同样模型&quot;的两种含义</strong>：</p>
+<ul>
+<li>如果指<strong>把同一个模型（如 Qwen / DeepSeek）接到不同 harness</strong>：差异几乎全部来自 harness（论文已证明）；DSH 还能经 Magpie 自由换模型 + 调思考深度。</li>
+<li>如果指<strong>千问办公里也是 Qwen4-Max，DSH 里也是 Qwen 系</strong>：还叠加&quot;任务匹配度&quot;——工程/研究/可验证任务，编程 harness 明显更强；办公交付任务，千问办公的模板、钉钉连接器、云定时更顺手。</li>
+</ul>
+<hr>
+<h2>5. 什么时候千问办公反而更好</h2>
+<ul>
+<li>任务本身就是<strong>办公交付</strong>：周报/PPT/Word/Excel/网页、会议纪要、钉钉审批/日程/群聊信息、电商后台/小红书数据、定时报表；</li>
+<li>使用者是<strong>非技术办公人群</strong>，不想装环境、不想写配置、不需要&quot;跑测试&quot;；</li>
+<li>需要<strong>企业 IM/组织权限/连接器/云定时/多端</strong>（钉钉入口、手机、网页）；</li>
+<li>需要<strong>模板与专家套件</strong>快速出活（HR/财务/法务/电商/教师等）。</li>
+</ul>
+<h2>6. 对 PhotoStudio 的启示</h2>
+<p>PhotoStudio 给内置 AI 助手做的正是&quot;harness 思维&quot;的最小版：<strong>真实工具（39 个画布工具）+ 可验证编辑（snapshot / diff / assert / rollback）+ 审批 + 整轮撤销 + 思考深度 + MCP（55 工具）</strong>。竞品分析里的 P0 建议（可验证交付包、本地模型直连、配方/批量、对话→配方→批量、电商主图合规）本质都是把&quot;harness 的验证与编排能力&quot;产品化。对个人：<strong>工程/研究/可验证任务用 DSH / Codex / Claude；办公交付（钉钉/PPT/表格）用千问办公；两者通过文件 / MCP / 配方衔接</strong>，而不是二选一。</p>
+<hr>
+<h2>7. 参考来源</h2>
+<ul>
+<li>arXiv 2608.26218《Same Model, Different Harness: Different Coding-Agent Results》：<a href="https://arxiv.org/html/2608.26218" target="_blank" rel="noopener">https://arxiv.org/html/2608.26218</a></li>
+<li>&quot;What Is an Agent Harness? Same Model, Two Harnesses, Tested&quot;：<a href="https://spectrumailab.com/blog/what-is-an-agent-harness-2026" target="_blank" rel="noopener">https://spectrumailab.com/blog/what-is-an-agent-harness-2026</a></li>
+<li>&quot;The Same Model, Three Agents: Why the Harness...&quot;：<a href="https://dev.to/danielsamfdo/the-same-model-three-agents-why-the-harness-not-the-model-decides-what-your-ai-can-do-4c6k" target="_blank" rel="noopener">https://dev.to/danielsamfdo/the-same-model-three-agents-why-the-harness-not-the-model-decides-what-your-ai-can-do-4c6k</a></li>
+<li>DSH 架构文档（一切皆插件 / Cordis / seam / 会话日志）：<a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/architecture.zh.md" target="_blank" rel="noopener">https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/architecture.zh.md</a></li>
+<li>DeepSeek Harness 官网：<a href="https://deepseek.com/harness/zh/" target="_blank" rel="noopener">https://deepseek.com/harness/zh/</a></li>
+<li>Codex 指南（沙箱、AGENTS.md、MCP）：<a href="https://blakecrosley.com/guides/codex" target="_blank" rel="noopener">https://blakecrosley.com/guides/codex</a> · <a href="https://codex-harness-en.vercel.app/" target="_blank" rel="noopener">https://codex-harness-en.vercel.app/</a></li>
+<li>OpenAI Agents API 托管 Codex harness（sessions/MCP/subagents/sandboxes）：<a href="https://aitamer.news/posts/openai-agents-api-public-beta/" target="_blank" rel="noopener">https://aitamer.news/posts/openai-agents-api-public-beta/</a></li>
+<li>Claude Code 自定义（CLAUDE.md / Skills / Subagents）：<a href="https://alexop.dev/posts/claude-code-customization-guide-claudemd-skills-subagents/" target="_blank" rel="noopener">https://alexop.dev/posts/claude-code-customization-guide-claudemd-skills-subagents/</a> · 权限模式：<a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener">https://code.claude.com/docs/en/permission-modes</a></li>
+<li>Harness 生态综述：<a href="https://anthonywest.co.uk/research/agent-harness-landscape-2026" target="_blank" rel="noopener">https://anthonywest.co.uk/research/agent-harness-landscape-2026</a> · <a href="https://ofox.io/blog/best-ai-coding-agent-harness-model-pairing-2026/" target="_blank" rel="noopener">https://ofox.io/blog/best-ai-coding-agent-harness-model-pairing-2026/</a></li>
+<li>千问办公 QwenWork 体验（25 项 IM、Office、本地文件、浏览器自动化、云定时、技能市场）：<a href="https://www.uied.cn/posts/921473" target="_blank" rel="noopener">https://www.uied.cn/posts/921473</a> · <a href="https://qwenwork.cn/" target="_blank" rel="noopener">https://qwenwork.cn/</a> · <a href="https://developer.aliyun.com/article/1801671" target="_blank" rel="noopener">https://developer.aliyun.com/article/1801671</a></li>
+<li>千问办公 2026-08-03 开启公测（新华网）：<a href="http://www.xinhuanet.com/tech/20260804/9735997ec1ce4738a74d8ea933b9ec0d/c.html" target="_blank" rel="noopener">http://www.xinhuanet.com/tech/20260804/9735997ec1ce4738a74d8ea933b9ec0d/c.html</a></li>
+</ul>
+</main>
+</body>
+</html>
