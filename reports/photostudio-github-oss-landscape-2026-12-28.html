@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>PhotoStudio GitHub 同类项目调研</title>
+  <style type="text/css">
+      code{white-space: pre-wrap;}
+      span.smallcaps{font-variant: small-caps;}
+      span.underline{text-decoration: underline;}
+      div.column{display: inline-block; vertical-align: top; width: 50%;}
+  </style>
+  <style type="text/css">:root {
+--ink: #17202a;
+--muted: #607080;
+--paper: #fffdf9;
+--canvas: #f4f1ea;
+--line: #ded9ce;
+--navy: #102a43;
+--teal: #087f8c;
+--teal-soft: #dff3f3;
+--orange: #e06d3a;
+--orange-soft: #fff0e7;
+--yellow-soft: #fff8d9;
+--green: #237a57;
+--green-soft: #e3f5eb;
+--red: #a63d40;
+--red-soft: #fbe8e8;
+--shadow: 0 12px 40px rgba(16, 42, 67, 0.10);
+}
+* {
+box-sizing: border-box;
+}
+html {
+scroll-behavior: smooth;
+background: var(--canvas);
+}
+body {
+max-width: 1180px;
+margin: 0 auto;
+padding: 32px 28px 72px;
+color: var(--ink);
+background: var(--paper);
+box-shadow: var(--shadow);
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+"Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+font-size: 16px;
+line-height: 1.78;
+letter-spacing: 0.01em;
+}
+header,
+header#title-block-header {
+margin: 0 0 28px;
+padding: 42px 42px 34px;
+color: white;
+border-radius: 22px;
+background:
+radial-gradient(circle at 88% 12%, rgba(255, 176, 113, 0.38), transparent 30%),
+radial-gradient(circle at 10% 88%, rgba(43, 191, 190, 0.28), transparent 34%),
+linear-gradient(135deg, #0e253d 0%, #124562 58%, #0a6670 100%);
+box-shadow: 0 18px 48px rgba(16, 42, 67, 0.22);
+}
+header h1.title,
+header#title-block-header h1.title {
+margin: 0 0 8px;
+border: 0;
+color: white;
+font-size: clamp(2rem, 5vw, 3.25rem);
+line-height: 1.18;
+letter-spacing: -0.025em;
+}
+header p.subtitle,
+header#title-block-header p.subtitle {
+margin: 0 0 18px;
+color: #d6edf2;
+font-size: 1.15rem;
+font-weight: 500;
+}
+header p.date,
+header#title-block-header p.date {
+display: inline-block;
+margin: 0;
+padding: 7px 13px;
+color: #fff7e8;
+background: rgba(255, 255, 255, 0.12);
+border: 1px solid rgba(255, 255, 255, 0.22);
+border-radius: 999px;
+font-size: 0.86rem;
+}
+.hero {
+margin: 24px 0 34px;
+padding: 24px 26px;
+border: 1px solid #b9e0df;
+border-left: 7px solid var(--teal);
+border-radius: 16px;
+background: linear-gradient(135deg, #f4ffff 0%, #fffdf9 70%);
+}
+.hero h2 {
+margin: 0 0 10px;
+color: var(--navy);
+font-size: 1.35rem;
+line-height: 1.35;
+}
+.hero p {
+margin: 0.45rem 0;
+}
+.metric-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 12px;
+margin-top: 18px;
+}
+.metric {
+padding: 13px 14px;
+background: white;
+border: 1px solid #d8e7e7;
+border-radius: 12px;
+}
+.metric strong {
+display: block;
+color: var(--teal);
+font-size: 1.4rem;
+line-height: 1.25;
+}
+.metric span {
+color: var(--muted);
+font-size: 0.82rem;
+}
+.metric p {
+margin: 0;
+}
+h1, h2, h3, h4 {
+color: var(--navy);
+line-height: 1.35;
+}
+h1 {
+margin-top: 2.2em;
+padding-bottom: 0.25em;
+border-bottom: 2px solid var(--teal);
+font-size: 1.9rem;
+}
+h2 {
+margin-top: 2.35em;
+padding-bottom: 0.28em;
+border-bottom: 1px solid var(--line);
+font-size: 1.55rem;
+}
+h3 {
+margin-top: 1.75em;
+font-size: 1.22rem;
+}
+h4 {
+margin-top: 1.25em;
+font-size: 1.05rem;
+}
+a {
+color: #0a6f80;
+text-decoration-thickness: 0.08em;
+text-underline-offset: 0.16em;
+}
+a:hover {
+color: var(--orange);
+}
+p {
+margin: 0.8em 0;
+}
+strong {
+color: #132b3e;
+}
+blockquote {
+margin: 1.3em 0;
+padding: 15px 20px;
+color: #314757;
+background: var(--teal-soft);
+border: 0;
+border-left: 5px solid var(--teal);
+border-radius: 0 12px 12px 0;
+}
+blockquote p {
+margin: 0.35em 0;
+}
+code {
+padding: 0.12em 0.34em;
+color: #6b2c1e;
+background: #f5eee7;
+border-radius: 5px;
+font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+font-size: 0.9em;
+}
+pre {
+padding: 16px 18px;
+overflow-x: auto;
+color: #e9f2f7;
+background: #102a43;
+border-radius: 12px;
+}
+pre code {
+padding: 0;
+color: inherit;
+background: transparent;
+}
+ul, ol {
+padding-left: 1.35em;
+}
+li {
+margin: 0.34em 0;
+}
+table {
+width: 100%;
+margin: 1.25em 0 1.65em;
+border-collapse: separate;
+border-spacing: 0;
+font-size: 0.91rem;
+line-height: 1.56;
+}
+thead th {
+position: sticky;
+top: 0;
+z-index: 1;
+padding: 11px 10px;
+color: white;
+background: var(--navy);
+border-right: 1px solid rgba(255, 255, 255, 0.13);
+text-align: left;
+vertical-align: top;
+}
+thead th:first-child {
+border-radius: 10px 0 0 0;
+}
+thead th:last-child {
+border-right: 0;
+border-radius: 0 10px 0 0;
+}
+tbody td {
+padding: 10px;
+border-right: 1px solid #e8e3d9;
+border-bottom: 1px solid #e8e3d9;
+vertical-align: top;
+}
+tbody td:first-child {
+border-left: 1px solid #e8e3d9;
+}
+tbody tr:nth-child(even) td {
+background: #faf8f3;
+}
+tbody tr:hover td {
+background: #f0f8f8;
+}
+tbody tr:last-child td:first-child {
+border-radius: 0 0 0 10px;
+}
+tbody tr:last-child td:last-child {
+border-radius: 0 0 10px 0;
+}
+.pill {
+display: inline-block;
+margin: 0 4px 4px 0;
+padding: 2px 8px;
+color: #14505a;
+background: var(--teal-soft);
+border: 1px solid #b8dddd;
+border-radius: 999px;
+font-size: 0.78rem;
+font-weight: 600;
+line-height: 1.45;
+white-space: nowrap;
+}
+.pill.orange {
+color: #884019;
+background: var(--orange-soft);
+border-color: #f2c7ad;
+}
+.pill.green {
+color: #15583c;
+background: var(--green-soft);
+border-color: #b7dfc8;
+}
+.pill.red {
+color: #7f2d31;
+background: var(--red-soft);
+border-color: #efc0c2;
+}
+.callout {
+margin: 1.4em 0;
+padding: 17px 20px;
+border-radius: 14px;
+background: var(--orange-soft);
+border: 1px solid #f0c9b2;
+}
+.callout.green {
+background: var(--green-soft);
+border-color: #b8dfc8;
+}
+.callout.yellow {
+background: var(--yellow-soft);
+border-color: #eadb8d;
+}
+.callout h3,
+.callout h4 {
+margin-top: 0;
+}
+nav#TOC {
+margin: 26px 0 36px;
+padding: 22px 24px;
+background: #f7f4ee;
+border: 1px solid var(--line);
+border-radius: 16px;
+}
+nav#TOC::before {
+content: "阅读导航";
+display: block;
+margin-bottom: 10px;
+color: var(--navy);
+font-size: 1rem;
+font-weight: 800;
+letter-spacing: 0.08em;
+}
+nav#TOC ul {
+columns: 2;
+column-gap: 36px;
+margin: 0;
+}
+nav#TOC li {
+break-inside: avoid;
+margin: 0.28em 0;
+}
+nav#TOC a {
+text-decoration: none;
+}
+hr {
+height: 1px;
+margin: 2.2em 0;
+border: 0;
+background: var(--line);
+}
+@media (max-width: 800px) {
+body {
+padding: 18px 16px 48px;
+font-size: 15px;
+}
+header,
+header#title-block-header {
+padding: 28px 24px;
+border-radius: 16px;
+}
+.metric-grid {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+nav#TOC ul {
+columns: 1;
+}
+table {
+display: block;
+overflow-x: auto;
+white-space: normal;
+}
+}
+@media print {
+html,
+body {
+background: white;
+}
+body {
+max-width: none;
+padding: 0;
+box-shadow: none;
+}
+nav#TOC {
+display: none;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+thead th {
+position: static;
+}
+table,
+.callout,
+.hero {
+break-inside: avoid;
+}
+}
+</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<header>
+<h1 class="title">PhotoStudio GitHub 同类项目调研</h1>
+<p class="subtitle">2026 开源修图生态版图、项目亮点与可借鉴机制</p>
+<p class="date">数据快照：2026-12-28 14:00 UTC · 北京时间 22:00</p>
+</header>
+<nav id="TOC">
+<ul>
+<li><a href="#结论先行">0. 结论先行</a></li>
+<li><a href="#调研方法与口径">1. 调研方法与口径</a></li>
+<li><a href="#photostudio-v1.3.1-当前基线">2. PhotoStudio v1.3.1 当前基线</a></li>
+<li><a href="#年-github-修图生态的五层结构">3. 2026 年 GitHub 修图生态的五层结构</a></li>
+<li><a href="#最值得关注的直接项目">4. 最值得关注的直接项目</a></li>
+<li><a href="#其余项目速览">5. 其余项目速览</a></li>
+<li><a href="#能力矩阵photostudio-到底强在哪弱在哪">6. 能力矩阵：PhotoStudio 到底强在哪、弱在哪</a></li>
+<li><a href="#对-photostudio-的十条建议">7. 对 PhotoStudio 的十条建议</a></li>
+<li><a href="#天路线图与不做清单">8. 90 天路线图与不做清单</a></li>
+<li><a href="#最终定位建议">9. 最终定位建议</a></li>
+<li><a href="#数据与主要来源">10. 数据与主要来源</a></li>
+</ul>
+</nav>
+<div class="hero">
+<h2 id="核心判断本地-mcp-已经成为门槛不是护城河">核心判断：本地 + MCP 已经成为门槛，不是护城河</h2>
+<p>2026 年，开源修图生态在三个月内完成了两次跃迁：<strong>PhotoCraft / LightCraft</strong> 把“纯 Rust、Photoshop/Lightroom 级引擎、UI/CLI/MCP 同源”推到大众视野；<strong>RAWmakase / RapidRAW / darktable 5.8</strong> 把 RAW、本地 AI 与 Agent 控制合进成熟工作流；<strong>Kokon / Scumble / pedit / AfterFrame</strong> 又把“本地生成式编辑、图层化结果、可回看与可验证”做成新标配。</p>
+<p>PhotoStudio 的机会不在追平 Photoshop 的功能数量，而在坐实一个尚未被同时覆盖的组合：<strong>中文办公图 + 离线 OCR 原位改字/脱敏 + 可验证 Agent 编辑 + 配方/批处理 + 内置教程</strong>。</p>
+<div class="metric-grid">
+<div class="metric">
+<p><strong>40+</strong></p>
+<p>核验的 GitHub 仓库</p>
+</div>
+<div class="metric">
+<p><strong>5 层</strong></p>
+<p>编辑器 / RAW / AI / Agent / 图库</p>
+</div>
+<div class="metric">
+<p><strong>16 个</strong></p>
+<p>直接竞争项目深挖</p>
+</div>
+<div class="metric">
+<p><strong>10 项</strong></p>
+<p>建议借鉴的产品机制</p>
+</div>
+</div>
+</div>
+<h2 id="结论先行">0. 结论先行</h2>
+<ol type="1">
+<li><strong>“开源 Photoshop”叙事已经被占位。</strong> <a href="https://github.com/storytold/photocraft">PhotoCraft</a> 以 86,459★、纯 Rust、真实 PSD/PSB、500+ 统一命令和 MCP/CLI 成为声量最大的项目；<a href="https://github.com/robbietilton/Compositor">Compositor</a>（19,484★）与 <a href="https://github.com/Tanvir-Chowdhury/LucentEdit">LucentEdit</a> 也分别占住 macOS 原生和 PSD/AI 矢量编辑。PhotoStudio 不宜正面拼全量 Photoshop parity。</li>
+<li><strong>“开源 Lightroom / RAW”同样拥挤。</strong> <a href="https://github.com/storytold/lightcraft">LightCraft</a>（17,381★）、<a href="https://github.com/CyberTimon/RapidRAW">RapidRAW</a>（11,755★）、<a href="https://github.com/pch/rawmakase">RAWmakase</a>（1,876★）和 <a href="https://github.com/darktable-org/darktable/releases/tag/release-5.8.0">darktable 5.8</a> 已形成“RAW 显影 + 图库 + 本地 AI + MCP/CLI”的完整阵营。没有 RAW/色彩科学积累的 PhotoStudio 更适合做桥接，而不是重造。</li>
+<li><strong>“本地 + MCP”已不再稀缺。</strong> PhotoCraft、LightCraft、darktable 5.8、RAWmakase、AfterFrame、Kokon、Scumble、pedit、FormVis、Compositor、LucentEdit 都提供或内置 MCP；MCP 工具数量从 8 个到 137 个不等。下一阶段的差异是 <strong>Agent 能否看懂、验证、撤销、审计并把结果交付</strong>。</li>
+<li><strong>“可验证编辑”仍有窗口，但窗口正在缩小。</strong> PhotoStudio 的 <code>snapshot / inspect / assert / diff / rollback</code> 很扎实；<a href="https://github.com/metiutek/editorimage-ai">pedit</a> 已有 <code>preview / analyze_image / review_image / compare_versions / restore_snapshot</code>，<a href="https://github.com/mdyao/PhotoAgent">PhotoAgent</a> 把“感知—规划—执行—评估—接受/回退”做成正式闭环，<a href="https://github.com/nichochar/koma">Koma</a> 则把“Drafts Only / 暂停访问 / 原始字节归档”做成了权限模型。PhotoStudio 应尽快把能力做成用户可见、可导出的 <strong>修改证据包</strong>。</li>
+<li><strong>AI 选片已是红海。</strong> <a href="https://github.com/ncoevoet/facet">facet</a>（473★）、<a href="https://github.com/ChrisChen667788/pixcull">PixCull</a>（139★）与 <a href="https://github.com/Synapsr/Pelli-Instant">Pelli-Instant</a>（39★）已经在逐脸闭眼、运动模糊、曝光偏差、连拍去重、序列保护、个人风格学习和 XMP/IPTC 上走得更深。PhotoStudio 当前 2–30 张六维评分可保留，但 2.0 必须从“挑一张”升级成“可解释的专业选片工作流”。</li>
+<li><strong>中文办公图仍是最清晰的楔子。</strong> <a href="https://github.com/YIWANG3/AfterFrame">AfterFrame</a> 已支持中英文端侧 OCR 与搜索，但未形成“锁版式原位改字 + 隐私脱敏 + 电商合规 + 批量交付”的闭环；Kokon/Scumble 强在生成式，PhotoCraft/LightCraft 强在通用编辑与 RAW。PhotoStudio 最该守住的是 <strong>中文内容生产与可验证交付</strong>，而不是“什么图都能修”的宽泛定位。</li>
+</ol>
+<h2 id="调研方法与口径">1. 调研方法与口径</h2>
+<ul>
+<li><strong>数据快照：</strong> 2026-12-28 14:00 UTC（北京时间 22:00）。star、fork、release 版本和最近提交时间均可能继续变化。</li>
+<li><strong>数据来源：</strong> GitHub REST API、各项目官方 README、Release notes、许可证文件与项目文档；核心项目另行核对 README 与 Release 的相互一致性。</li>
+<li><strong>核实边界：</strong> 本报告是生态与产品调研，<strong>没有逐个下载二进制做性能/稳定性实测</strong>。除特别说明外，功能描述属于官方 README/Release 声明；成熟度判断综合版本号、alpha/beta 标识、开放 issue、发布时间、社区验证和实现边界。</li>
+<li><strong>纳入原则：</strong> 优先纳入有公开源码、与 PhotoStudio 在编辑/RAW/AI/Agent/选片中有真实重叠的项目；闭源项目、仅 issue tracker、awesome-list、纯模型权重页不作为“开源编辑器”列入。</li>
+<li><strong>热度警示：</strong> 2026 年出现多个三个月内数万 star、由自动化与社区高频提交推动的新项目。star 是市场信号，<strong>不是成熟度或代码质量证明</strong>。本报告会把“高热度”和“是否适合生产”分开看。</li>
+<li><strong>许可证警示：</strong> 代码许可证与模型权重许可证是两件事。AGPL/GPL/CeCILL/非商业许可项目可以研究设计与接口，但不能直接复制代码进 MIT 产品；默认模型若是 Research/非商业许可，应用“开源”也不等于生成结果可商用。</li>
+</ul>
+<h2 id="photostudio-v1.3.1-当前基线">2. PhotoStudio v1.3.1 当前基线</h2>
+<p>PhotoStudio 仓库为 <a href="https://github.com/sungwsx/photostudio"><code>sungwsx/photostudio</code></a>，快照为 <strong>MIT、5★、0 fork</strong>，最新版本 <strong>v1.3.1</strong>。它的功能密度已经明显高于体量，但成熟度与社区声量仍处于早期。</p>
+<table>
+<colgroup>
+<col style="width: 25%"></col>
+<col style="width: 25%"></col>
+<col style="width: 25%"></col>
+<col style="width: 25%"></col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>维度</th>
+<th>当前能力</th>
+<th>相对优势</th>
+<th>相对短板</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>产品形态</td>
+<td>Electron + 原生 HTML/CSS/JS；macOS/Windows x64</td>
+<td>中文优先、低门槛、离线运行；安装包不要求 Node</td>
+<td>Windows 为交叉构建、未实机验证；macOS 为 x64/Rosetta；尚无 Linux</td>
+</tr>
+<tr class="even">
+<td>编辑引擎</td>
+<td>图层、选区、画笔、文字、形状、调整、蒙版、组、40 步历史</td>
+<td>真实可编辑文档；非破坏调整层；双界面（极简/全功能）</td>
+<td>无通道、路径、Camera Raw、生成式填充；PSD 组会展平、文字会栅格化、蒙版/样式不往返</td>
+</tr>
+<tr class="odd">
+<td>Agent / MCP</td>
+<td>55 个 <code>photo_*</code> MCP；stdio + loopback HTTP；39 个内置 AI 工具</td>
+<td>GUI、内置助手与 MCP 共用画布；中文接入向导；破坏性操作审批</td>
+<td>缺少成熟的参数 introspection、按需工具发现、可见任务队列与统一“操作审计”导出</td>
+</tr>
+<tr class="even">
+<td>可验证编辑</td>
+<td><code>snapshot / inspect / assert / diff / restore</code>；断言失败可回滚；bbox/文字样式</td>
+<td>同类中少见；可直接服务“验过才算好”</td>
+<td>仍偏工具返回层，缺少一键证据包、区域/OCR diff 可视化、输入/输出哈希、模型与配方来源</td>
+</tr>
+<tr class="odd">
+<td>中文办公图</td>
+<td>离线 OCR（chi_sim+eng）、原位改字、隐私打码；主体/背景；配方批处理</td>
+<td>最清晰的差异化组合；贴合中文 UI、文档、电商、脱敏</td>
+<td>OCR 对手写/复杂背景弱；缺锁版式编辑、电商合规规则包、OCR 多候选审校</td>
+</tr>
+<tr class="even">
+<td>照片处理</td>
+<td>2–30 张六维本地评分 + Magpie 精排；连拍去重</td>
+<td>离线可降级；一键保留/另存/打开</td>
+<td>缺逐脸闭眼、曝光 stops、运动模糊、包围/HDR 序列保护、个人风格学习、XMP/IPTC</td>
+</tr>
+<tr class="odd">
+<td>本地智能</td>
+<td>25 款离线滤镜；滤镜调整层；本地主体选择/抠图</td>
+<td>完全离线、可测试、结果可撤销</td>
+<td>无本地生成式 inpainting/outpaint；主体选择偏边框泛洪而非神经抠图</td>
+</tr>
+<tr class="even">
+<td>工作流</td>
+<td>6 个场景模板、<code>.psrecipe</code>、<code>--batch</code>；9 节离线教程；自动更新</td>
+<td>能形成“学—做—批量—交付”闭环</td>
+<td>配方版本化、失败报告、模板分享、学习评估反馈尚未闭环</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>定位判断：</strong> PhotoStudio 当前不是“开源 Photoshop 的完整替代”，而是一台 <strong>中文优先、本地优先、Agent 可调、结果可验证的办公/内容图像工作台</strong>。这个定位比“全能修图软件”更可防守。</p>
+</blockquote>
+<h2 id="年-github-修图生态的五层结构">3. 2026 年 GitHub 修图生态的五层结构</h2>
+<table>
+<colgroup>
+<col style="width: 25%"></col>
+<col style="width: 25%"></col>
+<col style="width: 25%"></col>
+<col style="width: 25%"></col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>层级</th>
+<th>代表项目</th>
+<th>解决的问题</th>
+<th>与 PhotoStudio 的关系</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A. 通用桌面编辑器 / Photoshop 替代</td>
+<td>PhotoCraft、LightCraft、Compositor、LucentEdit、PhotoPane、GIMP、Krita</td>
+<td>图层、蒙版、文字、矢量、PSD、精修与设计</td>
+<td><strong>正面竞争</strong>；功能和专业深度显著领先，但多数未覆盖中文办公图闭环</td>
+</tr>
+<tr class="even">
+<td>B. RAW 暗房 / 图库 / DAM</td>
+<td>RAWmakase、RapidRAW、darktable、RawTherapee、RawLab、FormLit、AfterFrame、Immich、PhotoPrism</td>
+<td>RAW 解码、色彩科学、目录、选片、搜索、批量</td>
+<td><strong>能力互补或跨界竞争</strong>；PhotoStudio 可桥接，不宜重造 RAW 引擎</td>
+</tr>
+<tr class="odd">
+<td>C. 本地生成式 AI</td>
+<td>Kokon、Scumble、FormVis、ComfyUI、InvokeAI、Krita AI Diffusion、IOPaint</td>
+<td>局部重绘、扩图、替换、消除、放大、分层生成</td>
+<td><strong>潜在替代</strong>；最好作为可选后端集成，而不是自建节点引擎</td>
+</tr>
+<tr class="even">
+<td>D. Agent / MCP / CLI / 验证</td>
+<td>pedit、rawroom、Photoshop MCP、lightroom-agent、Koma、PhotoAgent、PhotoCraft/LightCraft/darktable 内置 MCP</td>
+<td>让 Agent 可操作、可看、可测、可撤销、可审计</td>
+<td><strong>PhotoStudio 主战场</strong>；竞争从“工具有多少”转向“闭环质量”</td>
+</tr>
+<tr class="odd">
+<td>E. AI 选片与图像质量评估</td>
+<td>facet、PixCull、Pelli-Instant、SuperPicky、IQA-PyTorch</td>
+<td>审美/技术评分、闭眼、模糊、连拍、序列、风格学习</td>
+<td><strong>直接竞争选片入口</strong>；PhotoStudio 的六维评分需要升级</td>
+</tr>
+</tbody>
+</table>
+<h2 id="最值得关注的直接项目">4. 最值得关注的直接项目</h2>
+<h3 id="photocraft声量最大的开源-photoshop">4.1 PhotoCraft：声量最大的“开源 Photoshop”</h3>
+<p><span class="pill orange">86,459★</span> <span class="pill">v0.24.6</span> <span class="pill green">MIT OR Apache-2.0</span> <span class="pill red">early alpha</span></p>
+<p><a href="https://github.com/storytold/photocraft">storytold/photocraft</a> 是当前最直接的“开源 Photoshop”参照。README 展示的能力面包括：纯 Rust、wgpu GPU 合成器、19 种调整层、图层样式、文字、矢量、72 项工具、PSD/PSB、OpenRaster/XCF/KRA/PDN 等格式、500+ 命令、MCP/CLI/JSON 控制通道、WebAssembly，以及 1,700+ 测试。官方称 PSD 测试集中有 <strong>307/309</strong> 个文件在重存后渲染一致。</p>
+<p><strong>亮点：</strong></p>
+<ul>
+<li><strong>架构值得抄：</strong> 每个菜单、工具和对话框都映射到统一 command registry；GUI、CLI、JSON 控制通道和 MCP 调同一套命令，不是给 Agent 另做一套“阉割 API”。</li>
+<li><strong>PSD 保真度是硬壁垒：</strong> 真实 PSD/PSB 的图层、蒙版、调整层、文字、矢量与图层效果往返，远强于 PhotoStudio 当前“普通图层、组展平、文字栅格化”。</li>
+<li><strong>工程验证强：</strong> 1,700+ 测试、CPU/GPU 合成器互证、真实 PSD 语料和 Photoshop 合并图 oracle，说明它不只是“功能清单”。</li>
+</ul>
+<p><strong>边界：</strong> 官方明确标注 <strong>early alpha</strong>，承认尚不是日常专业工作的 Photoshop 替代，最大短板正是 AI/生成式、排版深度与插件兼容。它证明“Agent-ready Photoshop”极受关注，但高 star 不等于生产成熟。</p>
+<p><strong>对 PhotoStudio 的启示：</strong> 不必复制其 72 项工具，但应学习其 <strong>统一命令目录、命令自描述、UI/CLI/MCP 同源、真实文件语料测试</strong>。</p>
+<h3 id="lightcraft把-raw非破坏与-agent-控制做成同一条管线">4.2 LightCraft：把 RAW、非破坏与 Agent 控制做成同一条管线</h3>
+<p><span class="pill orange">17,381★</span> <span class="pill">v0.24.0</span> <span class="pill green">MIT OR Apache-2.0</span> <span class="pill red">alpha</span></p>
+<p><a href="https://github.com/storytold/lightcraft">storytold/lightcraft</a> 是 Lightroom 路线的开源新物种：纯 Rust、原生 macOS/Windows/Linux 与 WebAssembly，支持多品牌 RAW、32-bit float、宽色域、GPU/CPU 一致管线、照片库、选片、蒙版、调色、联系表、打印布局与幻灯片。其 README 强调：每个菜单项、滑杆、笔刷、裁剪手柄和按键都是稳定命令，UI、键盘、CLI、JSON-lines 和 MCP 共用同一入口；Agent 动作同样进入 Undo。</p>
+<p><strong>亮点：</strong></p>
+<ul>
+<li><strong>RAW/色彩科学纵深：</strong> 自有 RAW 解码、Rec.2020 线性工作空间、GPU/CPU 结果对齐、批量导出与相机配置。</li>
+<li><strong>Agent 可操作“真实界面”：</strong> 不仅提供 headless CLI，还通过 loopback control channel 让 Agent 读控件、指针操作、截图、看结果；所有控件可按名寻址。</li>
+<li><strong>工程与产品一体化：</strong> 联系表、打印布局、幻灯片、图库、RAW 与 MCP 同源，覆盖从拍摄到交付的链路。</li>
+</ul>
+<p><strong>边界：</strong> 官方同样标注 alpha；Subject/Sky 仍是经典启发式，Object/Describe 才依赖可选 SAM 3 模型，RAW 色彩校准覆盖仍有限。它不是“全自动 AI Lightroom”。</p>
+<p><strong>对 PhotoStudio 的启示：</strong> “每个动作都是命令”比“有 55 个 MCP 工具”更根本；PhotoStudio 应审查是否所有 UI 操作都可由 MCP 精确复现，并让 Agent 的动作与用户共用撤销栈。</p>
+<h3 id="rawmakase扩展批处理和服务化做得最完整">4.3 RAWmakase：扩展、批处理和服务化做得最完整</h3>
+<p><span class="pill orange">1,876★</span> <span class="pill">v0.15.0</span> <span class="pill green">MIT</span> <span class="pill red">early software</span></p>
+<p><a href="https://github.com/pch/rawmakase">pch/rawmakase</a> 是 Rust 写的跨平台非破坏 RAW 显影器，支持 RAW/JPEG/TIFF/WebP/AVIF/HEIC/JPEG XL、HDR、胶片负片转换与除尘、Lightroom 目录导入、本地 AI 蒙版/降噪/超分、MCP、CLI，以及无 GUI 的 HTTP render server 与 stdin worker。</p>
+<p><strong>亮点：</strong></p>
+<ul>
+<li><strong>扩展架构：</strong> 扩展 SDK 可以增加命令、面板、控制适配器、蒙版生成器、修复生成器和照片来源；MIDI、MCP、AI Masks 都是可插拔扩展。</li>
+<li><strong>批处理服务化：</strong> <code>rawmakase-cli serve</code> 接收 JSON 渲染任务，<code>worker</code> 支持队列、内存预留、取消、目录白名单和 S3 兼容输入输出。</li>
+<li><strong>真正的 RAW 工作流：</strong> 目录、评分、旗标、颜色标签、XMP/DCP/LUT、Lightroom <code>.lrcat</code> 导入和 HDR 导出形成完整链路。</li>
+</ul>
+<p><strong>边界：</strong> 0.x 阶段，渲染结果可能随版本改变，作者明确建议保留成品导出；无 Photoshop 式图层/文字/OCR；AI Remove/Replace 依赖自己的 API key。</p>
+<p><strong>对 PhotoStudio 的启示：</strong> PhotoStudio 的 <code>--batch</code> 不应停留在“跑一批配方”，而要升级为 <strong>可观测队列 + 失败报告 + 断点续跑 + 可取消任务 + 服务化接口</strong>。</p>
+<h3 id="rapidraw性能跨端与功能扩张的速度样本">4.4 RapidRAW：性能、跨端与功能扩张的速度样本</h3>
+<p><span class="pill orange">11,755★</span> <span class="pill">v1.7.5</span> <span class="pill red">AGPL-3.0</span></p>
+<p><a href="https://github.com/CyberTimon/RapidRAW">CyberTimon/RapidRAW</a> 是 Tauri + React + Rust + wgpu 的 Lightroom 替代品，覆盖 Windows、macOS、Linux 与 Android。近两个月 Release 记录显示它高速加入图库、快照、连拍淘汰、AI 降噪、AI 蒙版、对象移除、HDR、焦点堆叠、视频编辑、目录导入与双向前端同步。</p>
+<p><strong>亮点：</strong></p>
+<ul>
+<li><strong>GPU 原生体验：</strong> RAW 解码、降噪、蒙版、融合与导出围绕 GPU 性能设计，更新节奏极快。</li>
+<li><strong>从 RAW 扩展到照片工作台：</strong> 图库、智能相册、重复项、编辑历史、视频、拼接、HDR、AI 工具都已进入同一产品。</li>
+<li><strong>跨平台覆盖：</strong> 桌面三平台之外还有 Android，明显强于 PhotoStudio 当前 macOS/Windows 交叉构建。</li>
+</ul>
+<p><strong>边界：</strong> AGPL-3.0，不适合直接复制代码进 MIT 产品；功能膨胀很快，也需要以实际稳定性验证；没有 PhotoStudio 的中文 OCR/办公配方定位。</p>
+<p><strong>对 PhotoStudio 的启示：</strong> 不要比功能列表，但应重视 <strong>启动/渲染性能、跨平台真实测试、导出可靠性</strong>；AI 功能应围绕明确工作流，而不是追逐每个新模型。</p>
+<h3 id="darktable-5.8成熟-raw-引擎正式接入-mcp">4.5 darktable 5.8：成熟 RAW 引擎正式接入 MCP</h3>
+<p><span class="pill orange">13,862★</span> <span class="pill">5.8.0</span> <span class="pill red">GPL-3.0</span></p>
+<p><a href="https://github.com/darktable-org/darktable/releases/tag/release-5.8.0">darktable 5.8.0</a> 在 2026-12-21 发布。Release notes 明确写明：新增 <strong><code>darktable-mcp</code></strong>，作为 <code>darktable-cli</code> 的无界面兄弟，让 AI Agent 通过 MCP 驱动 RAW 管线：列出模块并检查参数 schema、按模块栈显影并返回预览或分通道统计、读取历史/样式/元数据；参数按名称 introspection，修改发生在临时副本，原图不动。</p>
+<p><strong>亮点：</strong></p>
+<ul>
+<li><strong>成熟度最高：</strong> 十几年 RAW 显影、色彩科学、胶片模拟、HDR 包围对齐和统一蒙版积累。</li>
+<li><strong>MCP 设计成熟：</strong> 不是把几十个“宏”硬塞给模型，而是暴露参数 schema、预览与统计，让 Agent 能理解与测量。</li>
+<li><strong>原图安全：</strong> 临时副本渲染、只读历史和元数据，天然适合受控自动化。</li>
+</ul>
+<p><strong>对 PhotoStudio 的启示：</strong> “能调用”不够，关键是 <strong>工具自描述、参数范围、渲染预览、统计反馈、临时副本与可回滚</strong>。这比单纯增加工具数更有价值。</p>
+<h3 id="afterframe图库中文-ocr选片与双向选择桥">4.6 AfterFrame：图库、中文 OCR、选片与双向选择桥</h3>
+<p><span class="pill orange">345★</span> <span class="pill">v0.5.31</span> <span class="pill green">MIT</span></p>
+<p><a href="https://github.com/YIWANG3/AfterFrame">YIWANG3/AfterFrame</a> 是 Mac/Windows 的本地优先照片工作台：LibRaw 支持 1,200+ 相机，38 类 RAW、JPEG/HEIC/TIFF/PSD/JPEG XL、视频；端侧人脸/宠物/场景/OCR/CLIP 语义搜索；图库、评分、旗标、集合、统计、LUT、文字/贴纸/边框/拼图；内置 <strong>41 个 MCP 工具</strong>。</p>
+<p><strong>亮点：</strong></p>
+<ul>
+<li><strong>双向选区桥：</strong> 用户在 App 里选图，然后对 Agent 说“these”；Agent 的筛选结果也会在画廊中高亮并滚动定位。</li>
+<li><strong>可见、可取消的后台任务：</strong> Agent 启动的导入、标注、重绘等任务进入与用户相同的活动栏，显示进度并可取消。</li>
+<li><strong>端侧中文能力：</strong> macOS 用 Apple Vision、Windows 用 RapidOCR 识别中英文；可选本地 CLIP 中文模型做语义搜索。</li>
+</ul>
+<p><strong>边界：</strong> 偏图库与轻编辑，不是完整分层 Photoshop；部分 AI 手写字/重绘需要 BYOK 云模型；规模与稳定性仍待长期验证。</p>
+<p><strong>对 PhotoStudio 的启示：</strong> 这是最值得直接借鉴的交互模式之一：<strong>选中对象即上下文、Agent 任务可见可停、结果回写到用户正在看的位置</strong>。</p>
+<h3 id="kokon一键本地生成式修图的最佳产品化样本">4.7 Kokon：一键本地生成式修图的最佳产品化样本</h3>
+<p><span class="pill orange">584★</span> <span class="pill">v0.14.0</span> <span class="pill red">AGPL-3.0</span> <span class="pill orange">模型许可注意</span></p>
+<p><a href="https://github.com/GabrieleLozupone/kokon">GabrieleLozupone/kokon</a> 面向“本地 Nano Banana 替代”：一键安装并下载 Qwen-Image 2.1，支持 Remove / Replace / Add / Expand / Relight / Restyle、局部涂选、Prompt+、LoRA、HEIC/HDR、放大、版本树、Layers lab 拆层并导出 PSD、8 个 MCP 工具、本地 HTTP API、手机浏览器远程与 Docker。</p>
+<p><strong>亮点：</strong></p>
+<ul>
+<li><strong>本地模型体验完整：</strong> 用户不需要装 Python、配节点图；安装器按显存选 preset，模型自动下载校验。</li>
+<li><strong>生成式结果有 provenance：</strong> 文件 metadata + TrustMark 隐形水印标记 AI 生成；MCP 返回 seed、尺寸、生成元数据。</li>
+<li><strong>产品边界清楚：</strong> 专做“描述修改照片”，不试图同时成为 Photoshop；因此体验非常聚焦。</li>
+</ul>
+<p><strong>边界：</strong> 代码 AGPL-3.0；默认 Qwen-Image 2.1 模型许可限制非商业用途；需要 6–16GB+ 显存，macOS/Linux 仍标 beta；无 OCR、办公版式、断言/回滚和完整图层编辑。</p>
+<p><strong>对 PhotoStudio 的启示：</strong> 如果要加本地生成式，应优先做 <strong>可选模型后端 + 能力检测 + 显存/许可提示 + 输出元数据</strong>，而不是自己重造节点系统。</p>
+<h3 id="scumble把每次-ai-结果变成独立图层">4.8 Scumble：把每次 AI 结果变成独立图层</h3>
+<p><span class="pill orange">202★</span> <span class="pill">v0.1.65</span> <span class="pill green">MIT（旧版本 GPL）</span></p>
+<p><a href="https://github.com/scumble-app/scumble">scumble-app/scumble</a> 是 AI-native 桌面编辑器：用户框选区域并输入提示，结果作为独立图层返回，自动颜色匹配、边缘融合，支持最多 8 个候选、蒙版、混合、滤镜、PSD/OpenRaster 导出、GPU 滤镜层与 <strong>137 个 MCP 工具</strong>。后端可选自己的 ComfyUI、Comfy Cloud，或 FLUX/GPT Image/Nano Banana/Seedream/Qwen 等 API key。</p>
+<p><strong>亮点：</strong></p>
+<ul>
+<li><strong>AI 结果图层化：</strong> 每次生成是独立图层，匹配可调、可蒙版、可擦除、可继续叠加，符合专业用户预期。</li>
+<li><strong>模型后端开放：</strong> 本地 ComfyUI、租用云 ComfyUI、直接 API key 三种路径并存。</li>
+<li><strong>Agent 同源：</strong> 每个功能都是命令并暴露 MCP，Agent 与用户共用窗口和 Undo。</li>
+</ul>
+<p><strong>边界：</strong> 0.1.x；Windows 为主，macOS 仅 Apple Silicon，Linux 早期构建；不是完全离线开箱即用；旧版本（≤0.1.62）是 GPL-3.0，当前转为 MIT，需留意版本历史。</p>
+<p><strong>对 PhotoStudio 的启示：</strong> “局部生成”应默认产出新图层/蒙版并保留候选，不要直接覆盖像素；模型后端要可替换。</p>
+<h3 id="pedit最接近-photostudio可验证编辑的-agent-编辑器">4.9 pedit：最接近 PhotoStudio“可验证编辑”的 Agent 编辑器</h3>
+<p><span class="pill orange">20★</span> <span class="pill green">MIT</span> <span class="pill">源码直跑</span></p>
+<p><a href="https://github.com/metiutek/editorimage-ai">metiutek/editorimage-ai</a>（pedit）是 MIT 开源 AI 图层面板，README 当前列出 <strong>83 个 MCP 工具</strong>，鼠标操作、内置助手与 MCP 调同一套操作；支持图层/组/裁剪蒙版/27 种混合模式/滤镜/克隆/像素画、生成填充/扩图/抠图、ComfyUI 或 BYOK 云模型。</p>
+<p><strong>亮点：</strong></p>
+<ul>
+<li><strong>Agent 自检闭环：</strong> <code>preview</code> 返回真实渲染图，<code>analyze_image</code> 测量曝光/高光/偏色/锐度，<code>review_image</code> 找文字裁切、越界、过曝、放大痕迹并给出修复工具。</li>
+<li><strong>版本与原子批处理：</strong> <code>snapshot / compare_versions / restore_snapshot</code>；<code>batch</code> 把一组编辑作为原子调用并共享一个 Undo；导出前 <code>ask_user</code> 审批。</li>
+<li><strong>记忆与可复现：</strong> 文档是 JSON，预览与导出是同一纯函数；偏好写入本地 memory；每轮编辑有日志。</li>
+</ul>
+<p><strong>边界：</strong> 项目年轻（20★），无 PSD 读写/CMYK/16-bit；依赖外部模型或 ComfyUI；它的“视觉自检”与 PhotoStudio 的“断言/回滚”是不同但互补的路线。</p>
+<p><strong>对 PhotoStudio 的启示：</strong> 这是最应逐项对照的项目：PhotoStudio 有更硬的像素/区域断言，但应补上 <strong>模型自检、候选比较、原子批处理、审批与用户记忆</strong>。</p>
+<h3 id="formvis-formlit同一命令库驱动的-photoshop-lightroom-套件">4.10 FormVis / FormLit：同一命令库驱动的 Photoshop + Lightroom 套件</h3>
+<p><span class="pill orange">20★ / 11★</span> <span class="pill">FormVis v2.17.2</span> <span class="pill green">Apache-2.0</span></p>
+<p><a href="https://github.com/nodemode-dev/formvis">nodemode-dev/formvis</a> 是 Photoshop 式分层编辑器：PSD/PSB、HEIC/RAW/EXR/HDR、蒙版、27 种混合模式、调整层、图层样式、智能对象、本地 Krea 2 Turbo / FLUX.2 klein / LaMa / Real-ESRGAN 与 fal 云生成；UI、CLI、MCP 共用同一命令目录，窗口内还集成 Claude Code、Codex、Ollama 等终端标签。</p>
+<p><a href="https://github.com/nodemode-dev/formlit">nodemode-dev/formlit</a> 是 Lightroom 式图库/RAW/打印平台：7 个模块、292 个引擎命令、82 个 MCP 工具、978 个预设、26 种语言、LibRaw、本地 AI 蒙版/降噪/选片/描述搜索、扩展系统和 Android 版。</p>
+<p><strong>亮点：</strong> 一个命令库同时驱动 GUI、CLI、MCP 和扩展，Agent 访问还有 Ask/Blocked 权限；FormLit 的图库—显影—打印—发布链路非常完整。</p>
+<p><strong>边界：</strong> 采用量很低，功能面却极宽，版本号与发布节奏都很激进；应把它们当作 <strong>产品形态与架构参考</strong>，而不是“已经稳定可靠”的结论。</p>
+<p><strong>对 PhotoStudio 的启示：</strong> 桌面 Agent 不一定要离开编辑器；把 CLI/Agent 终端嵌入 App，并给 Agent 操作设置显式 Ask/Blocked 权限，能显著降低用户不安。</p>
+<h3 id="lucentedit品牌风格训练-psdai-矢量互操作">4.11 LucentEdit：品牌风格训练 + PSD/AI 矢量互操作</h3>
+<p><span class="pill orange">67★</span> <span class="pill">v0.10.0</span> <span class="pill green">MIT</span></p>
+<p><a href="https://github.com/Tanvir-Chowdhury/LucentEdit">Tanvir-Chowdhury/LucentEdit</a> 是轻量 Tauri 版 Photoshop + Illustrator 替代品：位图与矢量同层、50+ 滤镜、PSD 双向分层（组、蒙版、文字、形状、调整层、效果）、AI/EPS/PDF 打开、SVG/PDF 导出、内置 MCP 与实时预览。</p>
+<p><strong>亮点：</strong></p>
+<ul>
+<li><strong>Brand Training：</strong> 从品牌历史设计、灵感参考、Avoid 示例学习配色、字体、留白、版式和常见布局，生成 0–100 brand-fit 分数与修正建议；完全离线、无模型训练，profile 是 JSON。</li>
+<li><strong>设计与摄影合流：</strong> PSD/AI 可编辑图层、文字、矢量、品牌资产库，比 PhotoStudio 更贴近“设计交付”。</li>
+</ul>
+<p><strong>边界：</strong> 活跃度一般、版本较旧；内容感知填充是 PatchMatch 等经典算法，不是生成式；签名/公证/自动更新成熟度需实测。</p>
+<p><strong>对 PhotoStudio 的启示：</strong> 品牌风格 profile 很值得引入到配方系统：不是“套一个滤镜”，而是学习并约束 <strong>字体、配色、留白、Logo 位置、版式规则</strong>，同时给出可解释评分。</p>
+<h3 id="compositormacos-原生-photoshop-工作流的性能与体验标杆">4.12 Compositor：macOS 原生 Photoshop 工作流的性能与体验标杆</h3>
+<p><span class="pill orange">19,484★</span> <span class="pill">v2.2.1</span> <span class="pill green">MIT</span> <span class="pill">macOS only</span></p>
+<p><a href="https://github.com/robbietilton/Compositor">robbietilton/Compositor</a> 是 Swift 写的 macOS 原生合成编辑器：图层、蒙版、调整层、滤镜层、图层效果、画笔、Camera Raw、PSD/PSB、RAW/HEIC/TIFF/WebP/SVG/PDF/GIF，支持 MCP 控制与 <code>.comp</code> 文件夹格式（PNG 图层 + manifest）。</p>
+<p><strong>亮点：</strong> 原生性能与 macOS 交互；PSD/PSB 真实图层；项目目录可直接由 Agent 写文件并实时更新；MCP 与 UI 同用一套编辑模型。</p>
+<p><strong>边界：</strong> macOS 26+、Apple Silicon、仅英文、单人维护；Windows/Linux 只有非官方移植；功能仍以合成/精修为主。</p>
+<p><strong>对 PhotoStudio 的启示：</strong> 如果继续 Electron，至少要把 <strong>大图内存、渲染节流、导出可靠性、原生菜单与文件系统体验</strong> 做成可测指标；同时 <code>.pstudio</code> 可考虑“可读 manifest + 资源目录”的开放格式，便于 Agent 审阅与版本控制。</p>
+<h3 id="photopane轻量安装包psd-图层与本地-ai-的平衡">4.13 PhotoPane：轻量安装包、PSD 图层与本地 AI 的平衡</h3>
+<p><span class="pill orange">79★</span> <span class="pill">v0.9.2</span> <span class="pill red">AGPL-3.0</span></p>
+<p><a href="https://github.com/sokoloff-rv/photopane">sokoloff-rv/photopane</a> 是 Tauri 2 + TypeScript/Canvas/WebGL2 的轻量离线编辑器，Windows 安装包约 9MB、macOS 约 18MB；支持 PSD 分层、蒙版、样式、可编辑文字、GPU 调整链、MI-GAN/LaMa 内容感知、2×/4× 本地超分、批量与内置 Learn PhotoPane 教程。</p>
+<p><strong>亮点：</strong> 在极小体量里同时提供 PSD 图层、本地 AI 修复/放大、批量和教程；产品定位“够用但不臃肿”非常清楚。</p>
+<p><strong>边界：</strong> AGPL；无 MCP/OCR/中文；版本 0.x；本地修复能力取决于模型与硬件。</p>
+<p><strong>对 PhotoStudio 的启示：</strong> 安装包体量、启动时间与“教程贴着工具走”是实际用户价值，不只功能清单。</p>
+<h3 id="komaagent-权限草稿与原始字节保护的最佳-ux">4.14 Koma：Agent 权限、草稿与原始字节保护的最佳 UX</h3>
+<p><span class="pill orange">8★</span> <span class="pill">v1.6.0</span> <span class="pill green">MIT</span> <span class="pill">macOS</span></p>
+<p><a href="https://github.com/nichochar/koma">nichochar/koma</a> 是 agent-first Mac 照片编辑器：12 个 MCP 工具覆盖联系表、裁切、调色、选片、比较、备注、撤销、保存、恢复；提供 Review Skill；默认 <strong>Drafts Only</strong>，可切换 Edit and Save，也可 <strong>Pause Access</strong> 断开本地客户端；对原地保存格式保留原始字节到隐藏目录，反复调整不会叠加 JPEG 压缩。</p>
+<p><strong>亮点：</strong></p>
+<ul>
+<li><strong>权限模型：</strong> 用户明确选择 Agent 能读/写/保存的范围，而不是“连上 MCP 就拥有全部权限”。</li>
+<li><strong>人机共享状态：</strong> 用户与 Agent 共用滑杆、草稿、撤销和比较视图；Agent 的修改先以草稿呈现。</li>
+<li><strong>隐私细节：</strong> 预览默认去掉 EXIF/GPS；评审 skill 教 Agent 如何看构图、检查结果和写备注。</li>
+</ul>
+<p><strong>边界：</strong> 小项目，ad-hoc 签名未公证，macOS 限定，只处理单张静态图，无图层/OCR/批量配方。</p>
+<p><strong>对 PhotoStudio 的启示：</strong> 这是 PhotoStudio 做“企业/政务/法务可信 Agent”的直接模板：<strong>默认草稿、显式授权、暂停访问、原图字节保护、预览去元数据、操作说明</strong>。</p>
+<h3 id="rawlab跨端-raw-胶片-本地-vlm-助手">4.15 RawLab：跨端 RAW + 胶片 + 本地 VLM 助手</h3>
+<p><span class="pill orange">197★</span> <span class="pill">v0.19.0</span> <span class="pill red">GPL-3.0</span></p>
+<p><a href="https://github.com/dancancer/RawLab">dancancer/RawLab</a> 是 C++17/GPU 原生 RAW 暗房，覆盖 macOS/Windows/iOS/Android/Linux；支持 Bayer/X-Trans/X3F/ProRAW/HDR、DCP、胶片外观、局部蒙版、Spot Heal、AI 降噪、Sony Wi-Fi 联机、内置 VLM 暗房助手与 MCP/IPC。</p>
+<p><strong>亮点：</strong> 跨端 RAW 核心、色彩科学与胶片光学很强；本地 Ollama/LM Studio 默认 + BYOK 云；Agent IPC 有同意弹窗、零写入预览、Stop/Undo 和 <code>user_revoked</code> 状态。</p>
+<p><strong>边界：</strong> GPL-3.0；新项目、功能面广，稳定性需实测；无中文办公图/OCR。</p>
+<p><strong>对 PhotoStudio 的启示：</strong> Agent 接管 UI 时，应明确区分 <strong>预览、写入、接管、撤销与用户撤回</strong>，并把每次状态变化回传；这是可信自动化的基础。</p>
+<h2 id="其余项目速览">5. 其余项目速览</h2>
+<h3 id="成熟编辑器raw-与图库">5.1 成熟编辑器、RAW 与图库</h3>
+<table>
+<colgroup>
+<col style="width: 25%"></col>
+<col style="width: 25%"></col>
+<col style="width: 25%"></col>
+<col style="width: 25%"></col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>数据快照</th>
+<th>亮点</th>
+<th>对 PhotoStudio 的意义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://github.com/GNOME/gimp">GIMP</a></td>
+<td>6,695★ · GPL-3.0 · GitHub 为只读镜像</td>
+<td>成熟图层/蒙版、GEGL、插件、PSD 兼容</td>
+<td>传统开源 Photoshop 基线；核心无 Agent/MCP</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/KDE/krita">Krita</a></td>
+<td>11,086★ · GPL-3.0</td>
+<td>绘画/插画、图层、矢量、笔刷、插件</td>
+<td>创意绘制强；生成式主要靠 Krita AI Diffusion 插件</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/RawTherapee/RawTherapee">RawTherapee</a></td>
+<td>4,365★ · GPL-3.0</td>
+<td>深度 RAW 引擎、局部调整、批量/CLI</td>
+<td>RAW 算法与 CLI 参照，不适合直接并入 MIT 代码</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/viliusle/miniPaint">miniPaint</a></td>
+<td>3,541★ · MIT · v5.0.1</td>
+<td>浏览器本地、图层/蒙版/PSD、本地 WebGPU AI</td>
+<td>轻量 Web 编辑器参照；无 MCP/中文 OCR</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/tannerhelland/PhotoDemon">PhotoDemon</a></td>
+<td>2,470★ · BSD</td>
+<td>便携、轻量、Windows 照片编辑</td>
+<td>轻量桌面 UX 与兼容性参考</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/SethRobinson/Patchy">Patchy</a></td>
+<td>1,384★ · MIT</td>
+<td>PSD 兼容与 Photoshop 熟悉工作流</td>
+<td>小体量 PSD 兼容参照</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/GreycLab/gmic">G’MIC</a></td>
+<td>260★ · CeCILL 2.1</td>
+<td>滤镜 DSL、CLI、GIMP/Krita 插件</td>
+<td>滤镜/配方生态和 DSL 设计参考</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/immich-app/immich">Immich</a></td>
+<td>124,590★ · AGPL-3.0</td>
+<td>自托管照片/视频备份、移动端、人脸、CLIP 搜索、重复检测</td>
+<td>消费级图库生态最强；不是修图引擎</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/photoprism/photoprism">PhotoPrism</a></td>
+<td>40,585★ · AGPL-3.0</td>
+<td>本地 AI 图库、人脸/标签/语义搜索、地图/相册</td>
+<td>本地 DAM 参照；与 PhotoStudio 可互补</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/LibrePhotos/librephotos">LibrePhotos</a></td>
+<td>8,259★ · MIT</td>
+<td>自托管 DAM、人脸/语义搜索、连拍堆叠、pick/reject/color label</td>
+<td>选片与照片管理交互参考</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/ente/ente">Ente</a></td>
+<td>31,415★ · AGPL-3.0</td>
+<td>端到端加密云相册、多端备份、本地 Gallery</td>
+<td>隐私与跨端体验参照</td>
+</tr>
+</tbody>
+</table>
+<h3 id="本地生成式-ai-与基础组件">5.2 本地生成式 AI 与基础组件</h3>
+<table>
+<colgroup>
+<col style="width: 25%"></col>
+<col style="width: 25%"></col>
+<col style="width: 25%"></col>
+<col style="width: 25%"></col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>数据快照</th>
+<th>亮点</th>
+<th>建议关系</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://github.com/Comfy-Org/ComfyUI">ComfyUI</a></td>
+<td>153,559★ · GPL-3.0</td>
+<td>节点图工作流、图像/视频/3D、自定义节点、API/MCP</td>
+<td>最值得作为 PhotoStudio 的可选本地生成后端，而非正面竞争</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/invoke-ai/InvokeAI">InvokeAI</a></td>
+<td>29,518★ · Apache-2.0</td>
+<td>分层 Canvas、PSD 导出、节点工作流、多模型管理</td>
+<td>生成式分层/模型管理参考</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/Acly/krita-ai-diffusion">Krita AI Diffusion</a></td>
+<td>11,135★ · GPL-3.0</td>
+<td>Krita 内 inpaint/outpaint/refine、ControlNet、参考图</td>
+<td>专业绘画工作流参考</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/Sanster/IOPaint">IOPaint</a></td>
+<td>23,276★ · Apache-2.0 · <strong>已归档</strong></td>
+<td>对象擦除/替换、inpaint/outpaint、AnyText、批处理/API</td>
+<td>能力仍可参考，但维护风险明确，不宜直接依赖</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/upscayl/upscayl">Upscayl</a></td>
+<td>55,126★ · AGPL-3.0</td>
+<td>跨平台本地 AI 放大</td>
+<td>可作为“超分”专用后端/模型参考</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/advimman/lama">LaMa</a></td>
+<td>10,476★ · Apache-2.0</td>
+<td>大掩码 inpainting 研究/实现</td>
+<td>本地消除/修复模型参考</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/imgly/background-removal-js">background-removal-js</a></td>
+<td>7,413★ · AGPL-3.0</td>
+<td>浏览器/Node 端本地背景移除</td>
+<td>浏览器侧抠图组件参考；注意 AGPL</td>
+</tr>
+</tbody>
+</table>
+<h3 id="agentmcp批处理与选片">5.3 Agent、MCP、批处理与选片</h3>
+<table>
+<colgroup>
+<col style="width: 25%"></col>
+<col style="width: 25%"></col>
+<col style="width: 25%"></col>
+<col style="width: 25%"></col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>数据快照</th>
+<th>亮点</th>
+<th>对 PhotoStudio 的启示</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://github.com/alisaitteke/photoshop-mcp">Photoshop MCP</a></td>
+<td>1,256★ · MIT · v1.7.40</td>
+<td>132 个工具（115 原子 + 17 配方）、批处理、长任务、每步 Undo</td>
+<td>说明高价值 MCP 不在数量，而在原子工具 + 一步配方 + 任务管理</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/lostsh/rawroom">rawroom</a></td>
+<td>1★ · MIT · v0.2.1</td>
+<td>纯 Go、RAW/JPEG、LUT/预设、批处理、JSON CLI、MCP、Agent Skill；<code>analyze</code> 约 500 tokens、<code>contact</code> 把 20 张结果拼成联系表</td>
+<td>为 token 预算设计工具输出；PhotoStudio 应减少大图/大日志回传，提供联系表与摘要</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/fadedDexofan/lightroom-agent">lightroom-agent</a></td>
+<td>15★ · MIT</td>
+<td>Lightroom 插件 + MCP；以 Lightroom 真实渲染作为 ground truth，写入后回读并返回 <code>done/partial/failed/unknown</code></td>
+<td>可验证编辑应使用“宿主真实渲染 + 回读”作为最终判据</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/ReefRuan/tonerelay-lightroom-mcp">ToneRelay Lightroom MCP</a></td>
+<td>45★ · AGPL-3.0</td>
+<td>中文优先；参考图仿色、主体蒙版、批量选片、1–9 版本并排；按需发现工具</td>
+<td>中文工作流与渐进式工具发现；AGPL 仅作设计参考</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/mdyao/PhotoAgent">PhotoAgent</a></td>
+<td>125★ · MIT · ICML 2026 Oral</td>
+<td><code>perceive → MCTS → execute → evaluate → accept/revert</code>；MCP/CLI/批处理；轨迹/成本 sidecar；个人审美记忆</td>
+<td>把“生成候选—评估—接受/回退”做成正式闭环；可直接对标 PhotoStudio 的断言/回滚</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/pkc918/Rawer">Rawer</a></td>
+<td>129★ · Apache-2.0 · v1.0.4</td>
+<td>RAW/蒙版/修复/XMP；Agent 修改时解释“为什么这样调、影响什么”</td>
+<td>把 PhotoStudio 的静态教程升级为“学—评—修”闭环</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/ChrisZou/davinci">DaVinci</a></td>
+<td>153★ · Apache-2.0 · v1.1.0</td>
+<td>中文 AI Native 封面编辑器；每层/每操作可 CLI/HTTP；选中图层直接让 Codex/Claude 评论改图；多画板</td>
+<td>中文办公/封面场景高度重叠；值得借鉴图层级评论与一稿多版</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/nichochar/koma">Koma</a></td>
+<td>8★ · MIT · v1.6.0</td>
+<td>12 个 MCP、Drafts Only、Pause Access、原始字节归档、Review Skill</td>
+<td>权限与草稿优先是可信 Agent 的关键 UX</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/ncoevoet/facet">facet</a></td>
+<td>473★ · MIT · v1.35.0</td>
+<td>本地 9 维评分、逐脸闭眼、连拍/相似组、包围/HDR 序列保护、个人偏好学习、MCP、10 万张虚拟滚动</td>
+<td>PhotoStudio 选片 2.0 的直接标杆</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/ChrisChen667788/pixcull">PixCull</a></td>
+<td>139★ · MIT · v3.170.0</td>
+<td>六轴评分 + 理由、按流派阈值、风格 clone、主动学习、XMP/IPTC、盲评/分歧报告</td>
+<td>专业选片工作流标杆；应补 XMP/IPTC 与可解释理由</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/Synapsr/Pelli-Instant">Pelli-Instant</a></td>
+<td>39★ · MIT</td>
+<td>100% 本地、Lightroom 键盘习惯、运动模糊/闭眼/曝光 stops、连拍去重、XMP 写回</td>
+<td>轻量消费级选片 UX 参考</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/jamesphotography/SuperPicky">SuperPicky</a></td>
+<td>198★ · AGPL-3.0</td>
+<td>鸟类照片智能选片、批量鸟种识别、Mac/Windows</td>
+<td>垂直题材选片可做深，说明“通用六维”之外还有题材专用权重</td>
+</tr>
+</tbody>
+</table>
+<h3 id="中文与垂直场景">5.4 中文与垂直场景</h3>
+<table>
+<colgroup>
+<col style="width: 25%"></col>
+<col style="width: 25%"></col>
+<col style="width: 25%"></col>
+<col style="width: 25%"></col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>数据快照</th>
+<th>亮点</th>
+<th>与 PhotoStudio 的关系</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://github.com/aoguai/LiYing">LiYing</a></td>
+<td>4,271★ · AGPL-3.0</td>
+<td>中文证件照自动后期流程</td>
+<td>垂直自动化样本；PhotoStudio 可做“配方包”而非全套重做</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/ReefRuan/tonerelay-lightroom-mcp">ToneRelay</a></td>
+<td>45★ · AGPL-3.0</td>
+<td>中文 Lightroom 对话修图、仿色、主体蒙版、批量选片</td>
+<td>中文 Agent 修图入口的竞争者；AGPL</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/ChrisZou/davinci">DaVinci</a></td>
+<td>153★ · Apache-2.0</td>
+<td>中文封面/社媒图、图层级 AI、多画板</td>
+<td>与 PhotoStudio 中文内容生产定位高度接近</td>
+</tr>
+</tbody>
+</table>
+<h2 id="能力矩阵photostudio-到底强在哪弱在哪">6. 能力矩阵：PhotoStudio 到底强在哪、弱在哪</h2>
+<blockquote>
+<p>图例：<strong>●</strong> 核心能力；<strong>◐</strong> 部分/插件/可选；<strong>—</strong> 未在官方 README 中作为核心能力出现。该矩阵用于产品定位，不代表实测质量排名。</p>
+</blockquote>
+<table>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th style="text-align: right;">本地/离线</th>
+<th style="text-align: right;">图层/非破坏</th>
+<th style="text-align: right;">RAW/DAM</th>
+<th style="text-align: right;">生成式 AI</th>
+<th style="text-align: right;">Agent/MCP</th>
+<th style="text-align: right;">中文/OCR</th>
+<th style="text-align: right;">可验证/回滚</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>PhotoStudio 1.3.1</strong></td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">◐</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">●</td>
+</tr>
+<tr class="even">
+<td>PhotoCraft</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">◐</td>
+</tr>
+<tr class="odd">
+<td>LightCraft</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">◐</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">◐</td>
+</tr>
+<tr class="even">
+<td>RAWmakase</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">◐</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">◐</td>
+</tr>
+<tr class="odd">
+<td>RapidRAW</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">◐</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">◐</td>
+</tr>
+<tr class="even">
+<td>darktable 5.8</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">◐</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">◐</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">◐</td>
+</tr>
+<tr class="odd">
+<td>AfterFrame</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">◐</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">◐</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="even">
+<td>Kokon</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">◐</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">◐</td>
+</tr>
+<tr class="odd">
+<td>Scumble</td>
+<td style="text-align: right;">◐</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">◐</td>
+</tr>
+<tr class="even">
+<td>pedit</td>
+<td style="text-align: right;">◐</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">●</td>
+</tr>
+<tr class="odd">
+<td>FormVis</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">◐</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">◐</td>
+</tr>
+<tr class="even">
+<td>FormLit</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">◐</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">◐</td>
+<td style="text-align: right;">◐</td>
+</tr>
+<tr class="odd">
+<td>LucentEdit</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">◐</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">◐</td>
+</tr>
+<tr class="even">
+<td>Compositor</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">◐</td>
+<td style="text-align: right;">◐</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">◐</td>
+</tr>
+<tr class="odd">
+<td>PhotoPane</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">◐</td>
+<td style="text-align: right;">◐</td>
+</tr>
+<tr class="even">
+<td>GIMP / Krita</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">●</td>
+<td style="text-align: right;">◐</td>
+<td style="text-align: right;">◐</td>
+<td style="text-align: right;">◐</td>
+<td style="text-align: right;">◐</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="矩阵解读">矩阵解读</h3>
+<ul>
+<li><strong>PhotoStudio 的优势是“组合”，不是单项第一。</strong> 中文 OCR、可验证编辑、GUI+MCP+批处理+教程组合起来仍很稀缺；但每一项都有强邻，不能把任意单项当作护城河。</li>
+<li><strong>PhotoStudio 的短板是“深度与可测性能”。</strong> 没有 RAW/色彩科学；PSD 保真度远弱于 PhotoCraft/Compositor/LucentEdit；没有生成式；Windows 未实机验证；图库/选片规模与专业度远弱于 AfterFrame/facet/PixCull。</li>
+<li><strong>最危险的替代路径：</strong> 用户用 AfterFrame/facet 管理选片，用 RAWmakase/RapidRAW 显影，用 Kokon/Scumble 生成，用 PhotoCraft/LucentEdit 精修，再用 rawroom/pedit 的 MCP 交给 Agent。PhotoStudio 若只提供“通用工具”，很容易被拆分替代。</li>
+<li><strong>最稳的整合路径：</strong> 把 PhotoStudio 做成“中文内容生产 Agent 工作台”：导入/选片 → 配方 → 修改 → 断言/证据 → 批量交付；底层通过 CLI/插件桥接 RAW/生成模型，而不是全部自研。</li>
+</ul>
+<h2 id="对-photostudio-的十条建议">7. 对 PhotoStudio 的十条建议</h2>
+<h3 id="p0把可验证编辑产品化成证据包">7.1 P0：把“可验证编辑”产品化成证据包</h3>
+<p>PhotoStudio 已有 <code>snapshot / inspect / assert / diff / rollback</code>，这是最值得放大的资产。建议把一次 Agent 修改打包为可导出、可审阅、可归档的 <strong>Change Evidence Bundle</strong>：</p>
+<ul>
+<li>输入文件 SHA-256、尺寸/色彩空间、原始副本或只读引用；</li>
+<li>修改前后预览图、区域 diff 热图、OCR 前后文本、主色/直方图/bbox/alpha 等指标；</li>
+<li>操作轨迹：工具名、参数、配方版本、模型/provider、每一步耗时；</li>
+<li>断言清单：<code>size / pixel / region_color / no_red_boxes / text_contains / history_contains</code> 等结果；</li>
+<li>失败与回滚记录、人工审批人、时间戳、最终输出 SHA-256；</li>
+<li>导出 <code>report.json + report.html/pdf + before/after.png</code>，并允许在 UI 里“一键查看证据包”。</li>
+</ul>
+<p><strong>理由：</strong> 竞争对手在“生成”上更强，但在“我为什么能相信这次 AI 修改”上，PhotoStudio 已有工程基础。把内部断言变成用户看得懂、能交付给老板/客户/审计者的报告，差异会立刻可感知。</p>
+<h3 id="p0引入-koma-式权限模型与隐私预览">7.2 P0：引入 Koma 式权限模型与隐私预览</h3>
+<p>建议把 MCP/内置助手权限拆成显式模式：</p>
+<ul>
+<li><strong>草稿模式（默认）</strong>：Agent 只能生成新图层/快照，不能覆盖原文件；</li>
+<li><strong>需批准模式</strong>：保存、覆盖、导出、批量替换需用户确认；</li>
+<li><strong>受控编辑模式</strong>：用户按文件夹/文档授权；</li>
+<li><strong>暂停访问</strong>：一键断开 MCP 客户端；</li>
+<li><strong>隐私预览</strong>：默认在截图/预览中去掉 EXIF/GPS；保存前可剥离元数据和嵌入缩略图；</li>
+<li><strong>原始字节保护</strong>：对 JPEG/PNG 等原地格式保存原始副本，避免反复有损编辑叠加压缩。</li>
+</ul>
+<h3 id="p0统一命令目录参数自描述与按需工具发现">7.3 P0：统一命令目录、参数自描述与“按需工具发现”</h3>
+<p>PhotoCraft、LightCraft、FormVis 的共同点不是“MCP 工具多”，而是 <strong>每个 UI 动作都是可发现、可调用、可撤销的命令</strong>。PhotoStudio 应做一次完整审计：</p>
+<ul>
+<li>UI 能做的操作，MCP 是否都能做；MCP 能做的操作，UI 是否能看到/撤销；</li>
+<li>每个工具提供 <code>description / inputSchema / 示例 / 前置条件 / 是否破坏性 / 是否可撤销</code>；</li>
+<li>提供 <code>get_guide</code>、按任务搜索工具、上下文裁剪与联系表，避免一次性塞给模型 55 个工具；</li>
+<li>给 Agent 提供“预览—测量—检查—回滚”的标准循环，而不只是执行函数。</li>
+</ul>
+<h3 id="p0批处理升级为可观测任务系统">7.4 P0：批处理升级为可观测任务系统</h3>
+<p>把 <code>--batch</code> 从“循环执行配方”升级为：</p>
+<ul>
+<li>每个文件的状态机：排队/运行/成功/失败/跳过/已回滚；</li>
+<li>进度、取消、暂停、重试、断点续跑；</li>
+<li>失败原因与截图/日志；一键重试失败项；</li>
+<li>批量前后对照、联系表、HTML/JSON 报告；</li>
+<li>服务化接口（loopback HTTP/stdio worker），与 UI 任务中心共享；</li>
+<li>输出目录冲突策略、只读源目录、原子写入与哈希校验。</li>
+</ul>
+<h3 id="p1选片-2.0不要再只做六维打分">7.5 P1：选片 2.0，不要再只做“六维打分”</h3>
+<p>优先级建议：</p>
+<ol type="1">
+<li><strong>逐脸闭眼/眯眼、表情与脸部质量</strong>（facet/PixCull 已有）；</li>
+<li><strong>运动模糊 vs 方向性纹理</strong>、曝光偏差 stops、噪点/锐度分区；</li>
+<li><strong>连拍相似组、曝光包围、全景/HDR 序列保护</strong>；</li>
+<li><strong>个人风格学习</strong>：从用户保留/删除/星级中学习权重，显示置信度；</li>
+<li><strong>题材预设</strong>：人像、活动、风光、鸟/生态、商品图；</li>
+<li><strong>XMP/IPTC 写回</strong>与 Lightroom/Capture One 双向工作流；</li>
+<li><strong>盲评与分歧报告</strong>：让用户校准模型，而不是只看一个总分。</li>
+</ol>
+<h3 id="p1让-ai-结果图层化候选化">7.6 P1：让 AI 结果图层化、候选化</h3>
+<p>参考 Scumble/Kokon：</p>
+<ul>
+<li>局部重绘、消除、扩图、背景替换、超分结果默认成为新图层/蒙版；</li>
+<li>保留 2–8 个候选，允许并排比较、局部混合；</li>
+<li>自动颜色/光线匹配与边缘融合，匹配强度可调；</li>
+<li>结果携带模型、prompt、seed、耗时、许可证来源；</li>
+<li>不覆盖原图，所有生成步骤可撤销。</li>
+</ul>
+<h3 id="p1agent-与用户的双向选择桥-任务中心">7.7 P1：Agent 与用户的“双向选择桥 + 任务中心”</h3>
+<p>参考 AfterFrame：</p>
+<ul>
+<li>用户在画布选图层/区域/照片，Agent 直接获得 <code>selection</code> 上下文；</li>
+<li>Agent 的筛选/修改结果在 UI 中高亮、滚动定位、显示来源；</li>
+<li>Agent 的长任务进入统一活动栏，可见进度、日志、暂停、取消；</li>
+<li>支持“评论某图层 → 修改 → 回复说明”的对话式编辑；</li>
+<li>所有 Agent 操作与用户操作共享 Undo/Redo 和快照。</li>
+</ul>
+<h3 id="p1配方-2.0-技能包-品牌风格">7.8 P1：配方 2.0 + 技能包 + 品牌风格</h3>
+<p>参考 RAWmakase/rawroom/LucentEdit：</p>
+<ul>
+<li><code>.psrecipe</code> 增加 <code>schema_version</code>、变量、条件分支、前置检查、预期输出和断言；</li>
+<li>配方可导出为“技能包”：示例图 + 配方 + 模板 + 教程 + 检查清单 + 许可证；</li>
+<li>支持“品牌 profile”：字体、色板、Logo 安全区、版式规则、禁用项与 brand-fit 评分；</li>
+<li>配方执行生成独立报告，失败不污染后续步骤；</li>
+<li>允许从教程一键生成配方草稿，再让用户审阅。</li>
+</ul>
+<h3 id="p1把教程升级为学评修">7.9 P1：把教程升级为“学—评—修”</h3>
+<p>PhotoStudio 已有 9 节离线教程，这是少见的资产。下一步参考 Rawer/PhotoPane：</p>
+<ul>
+<li>每节课绑定示例图、练习任务、可执行的配方骨架；</li>
+<li>用户做完后自动检查：曝光/裁切/文字/合规/构图提示；</li>
+<li>给出“为什么”的解释与下一步建议；</li>
+<li>记录学习进度，但不强制上传数据；</li>
+<li>极简模式中把“我想学”与“帮我修”连接起来。</li>
+</ul>
+<h3 id="p2用桥接补-rawpsd生成模型不重造底层">7.10 P2：用桥接补 RAW、PSD、生成模型，不重造底层</h3>
+<ul>
+<li><strong>RAW：</strong> 通过 LibRaw / RawTherapee CLI / RAWmakase CLI 桥接，提供“在 PhotoStudio 中调用 RAW 显影并回写图层/配方”的体验；短期不做完整色彩科学。</li>
+<li><strong>PSD：</strong> 至少保住组、文字、蒙版、调整层、混合模式与效果；可与 PhotoCraft 的 crate/测试语料做设计对照，但注意许可证与实现边界。</li>
+<li><strong>生成：</strong> 支持 ComfyUI / Ollama / LM Studio / 任意 OpenAI 兼容端点，能力探测 + 模型许可提示；不自建节点图引擎。</li>
+<li><strong>DAM：</strong> 可提供“轻量目录/最近文件/批量队列”，不要一开始挑战 Immich/AfterFrame 的全量图库。</li>
+</ul>
+<h2 id="天路线图与不做清单">8. 90 天路线图与不做清单</h2>
+<h3 id="建议路线图">8.1 建议路线图</h3>
+<table>
+<colgroup>
+<col style="width: 25%"></col>
+<col style="width: 25%"></col>
+<col style="width: 25%"></col>
+<col style="width: 25%"></col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>周期</th>
+<th>优先级</th>
+<th>交付</th>
+<th>验收标准</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>第 1–30 天</td>
+<td>P0</td>
+<td>证据包 v1、权限模式、任务中心/取消、工具自描述、Windows 实机验证</td>
+<td>任意 Agent 修改可导出 HTML/JSON 证据；默认不覆盖原图；批量可取消/重试；关键 UI 操作均可经 MCP 复现</td>
+</tr>
+<tr class="even">
+<td>第 31–60 天</td>
+<td>P1</td>
+<td>选片 2.0、AI 结果图层/候选、双向选择桥、配方技能包、品牌 profile</td>
+<td>闭眼/运动模糊/序列保护可用；生成结果为独立图层；选中对象可交给 Agent；配方可分享并可断言</td>
+</tr>
+<tr class="odd">
+<td>第 61–90 天</td>
+<td>P2</td>
+<td>RAW 桥接、PSD 保真度提升、XMP/IPTC、英文文档与社区模板</td>
+<td>RAW 可无损回写；PSD 组/文字/蒙版往返明显改善；选片结果可回写 Lightroom；社区能安装并复用模板</td>
+</tr>
+</tbody>
+</table>
+<h3 id="不建议做">8.2 不建议做</h3>
+<ol type="1">
+<li><strong>不建议正面拼 Photoshop 全量 parity。</strong> PhotoCraft、Compositor、LucentEdit、GIMP、Krita 已有多年或超高速积累，PhotoStudio 应做垂直闭环。</li>
+<li><strong>不建议自研 RAW 解码和完整色彩科学。</strong> 接入 LibRaw/RawTherapee/RAWmakase 更划算。</li>
+<li><strong>不建议自建节点式生成引擎。</strong> 直接适配 ComfyUI/InvokeAI/Ollama/本地模型；PhotoStudio 做图层化、验证和交付。</li>
+<li><strong>不建议比 MCP 工具数量。</strong> Photoshop MCP 132、Scumble 137、pedit 83；55 个已经足够，下一步应比工具语义、上下文、验证和权限。</li>
+<li><strong>不建议把“本地”说成绝对。</strong> 如果依赖 Magpie、ComfyUI、BYOK 云模型或远程 worker，应在 UI 明确标注当前模型、数据路径、是否上传、许可证与离线降级状态。</li>
+<li><strong>不建议复制 AGPL/GPL/非商业代码。</strong> 只学架构、接口和交互；引入依赖前做许可证审计。</li>
+</ol>
+<h2 id="最终定位建议">9. 最终定位建议</h2>
+<blockquote>
+<p><strong>建议对外一句话：</strong><br />
+<strong>PhotoStudio 是中文优先、本地优先、可验证的 Agent 图像工作台：从选片、改字、脱敏、配方批量到修改证据包，一次完成。</strong></p>
+</blockquote>
+<p>这个定位同时避开三类不利战场：</p>
+<ul>
+<li>不与 PhotoCraft/LightCraft/darktable 拼 RAW/PSD/Photoshop 全量功能；</li>
+<li>不与 Kokon/ComfyUI 拼基础模型与节点能力；</li>
+<li>不与 Immich/AfterFrame/facet 拼海量图库与 DAM。</li>
+</ul>
+<p>PhotoStudio 的主战场应是：<strong>中文内容生产、办公图与电商图、隐私脱敏、可验证 Agent 交付、可复用配方和批量流水线</strong>。先把“证据包 + 权限 + 任务系统 + 选片 2.0”做成能被用户直接感知的闭环，比再增加二十个工具更重要。</p>
+<h2 id="数据与主要来源">10. 数据与主要来源</h2>
+<blockquote>
+<p>以下链接均为 2026-12-28 快照核对入口；版本、star、README 能力会继续变化。</p>
+</blockquote>
+<h3 id="直接竞争项目">直接竞争项目</h3>
+<ul>
+<li><a href="https://github.com/storytold/photocraft">PhotoCraft</a> · <a href="https://github.com/storytold/photocraft/releases/tag/v0.24.6">v0.24.6</a></li>
+<li><a href="https://github.com/storytold/lightcraft">LightCraft</a> · <a href="https://github.com/storytold/lightcraft/releases/tag/v0.24.0">v0.24.0</a></li>
+<li><a href="https://github.com/pch/rawmakase">RAWmakase</a> · <a href="https://github.com/pch/rawmakase/releases/tag/v0.15.0">v0.15.0</a></li>
+<li><a href="https://github.com/CyberTimon/RapidRAW">RapidRAW</a> · <a href="https://github.com/CyberTimon/RapidRAW/releases/tag/v1.7.5">v1.7.5</a></li>
+<li><a href="https://github.com/robbietilton/Compositor">Compositor</a> · <a href="https://github.com/robbietilton/Compositor/releases/tag/v2.2.1">v2.2.1</a></li>
+<li><a href="https://github.com/darktable-org/darktable/releases/tag/release-5.8.0">darktable 5.8.0</a></li>
+<li><a href="https://github.com/YIWANG3/AfterFrame">AfterFrame</a> · <a href="https://github.com/YIWANG3/AfterFrame/releases/tag/v0.5.31">v0.5.31</a></li>
+<li><a href="https://github.com/GabrieleLozupone/kokon">Kokon</a> · <a href="https://github.com/GabrieleLozupone/kokon/releases/tag/v0.14.0">v0.14.0</a></li>
+<li><a href="https://github.com/scumble-app/scumble">Scumble</a> · <a href="https://github.com/scumble-app/scumble/releases/tag/v0.1.65">v0.1.65</a></li>
+<li><a href="https://github.com/metiutek/editorimage-ai">pedit / editorimage-ai</a></li>
+<li><a href="https://github.com/nodemode-dev/formvis">FormVis</a> · <a href="https://github.com/nodemode-dev/formlit">FormLit</a></li>
+<li><a href="https://github.com/Tanvir-Chowdhury/LucentEdit">LucentEdit</a> · <a href="https://github.com/Tanvir-Chowdhury/LucentEdit/releases/tag/v0.10.0">v0.10.0</a></li>
+<li><a href="https://github.com/sokoloff-rv/photopane">PhotoPane</a> · <a href="https://github.com/sokoloff-rv/photopane/releases/tag/v0.9.2">v0.9.2</a></li>
+<li><a href="https://github.com/nichochar/koma">Koma</a> · <a href="https://github.com/nichochar/koma/releases/tag/v1.6.0">v1.6.0</a></li>
+<li><a href="https://github.com/dancancer/RawLab">RawLab</a> · <a href="https://github.com/dancancer/RawLab/releases/tag/v0.19.0">v0.19.0</a></li>
+</ul>
+<h3 id="agent-mcp-选片">Agent / MCP / 选片</h3>
+<ul>
+<li><a href="https://github.com/alisaitteke/photoshop-mcp">Photoshop MCP</a></li>
+<li><a href="https://github.com/lostsh/rawroom">rawroom</a></li>
+<li><a href="https://github.com/fadedDexofan/lightroom-agent">lightroom-agent</a></li>
+<li><a href="https://github.com/ReefRuan/tonerelay-lightroom-mcp">ToneRelay Lightroom MCP</a></li>
+<li><a href="https://github.com/mdyao/PhotoAgent">PhotoAgent</a></li>
+<li><a href="https://github.com/pkc918/Rawer">Rawer</a></li>
+<li><a href="https://github.com/ChrisZou/davinci">DaVinci</a></li>
+<li><a href="https://github.com/ncoevoet/facet">facet</a></li>
+<li><a href="https://github.com/ChrisChen667788/pixcull">PixCull</a></li>
+<li><a href="https://github.com/Synapsr/Pelli-Instant">Pelli-Instant</a></li>
+<li><a href="https://github.com/jamesphotography/SuperPicky">SuperPicky</a></li>
+</ul>
+<h3 id="成熟生态与组件">成熟生态与组件</h3>
+<ul>
+<li><a href="https://github.com/GNOME/gimp">GIMP</a> · <a href="https://github.com/KDE/krita">Krita</a> · <a href="https://github.com/RawTherapee/RawTherapee">RawTherapee</a></li>
+<li><a href="https://github.com/immich-app/immich">Immich</a> · <a href="https://github.com/photoprism/photoprism">PhotoPrism</a> · <a href="https://github.com/LibrePhotos/librephotos">LibrePhotos</a> · <a href="https://github.com/ente/ente">Ente</a></li>
+<li><a href="https://github.com/Comfy-Org/ComfyUI">ComfyUI</a> · <a href="https://github.com/invoke-ai/InvokeAI">InvokeAI</a> · <a href="https://github.com/Acly/krita-ai-diffusion">Krita AI Diffusion</a> · <a href="https://github.com/Sanster/IOPaint">IOPaint</a> · <a href="https://github.com/upscayl/upscayl">Upscayl</a></li>
+<li><a href="https://github.com/viliusle/miniPaint">miniPaint</a> · <a href="https://github.com/tannerhelland/PhotoDemon">PhotoDemon</a> · <a href="https://github.com/SethRobinson/Patchy">Patchy</a> · <a href="https://github.com/GreycLab/gmic">G’MIC</a></li>
+</ul>
+<h3 id="photostudio-基线">PhotoStudio 基线</h3>
+<ul>
+<li><a href="https://github.com/sungwsx/photostudio/blob/main/README.md">PhotoStudio README</a></li>
+<li><a href="https://github.com/sungwsx/photostudio/releases">PhotoStudio Releases</a></li>
+<li>本机快照：<code>v1.3.1</code>，<code>MIT</code>，<code>5★ / 0 fork</code>，最近提交 <code>5156492</code>。</li>
+</ul>
+</body>
+</html>
