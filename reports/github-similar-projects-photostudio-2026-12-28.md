@@ -4,7 +4,7 @@
 
 ## 0. 结论先行
 
-- **与 PhotoStudio 最接近的「同一生态位」项目只有一类：Agent/MCP 原生修图工具**（photoshop-mcp、lightroom-mcp/agent、comfyui-mcp、mcp-image、rawroom、MTools、LucentEdit、dsh-image-gen）——但它们要么是「给 PS/Lightroom/ComfyUI 当遥控器」，要么是生成/工具盒子，**没有一个同时具备「真实图层画布 + 55 个 MCP 工具 + 可验证编辑（snapshot/diff/assert/rollback）+ 离线中文 OCR 改字/脱敏 + 配方批处理 + 极简 AI 模式 + 内置教程」**。这是 PhotoStudio 的独特组合。
+- **与 PhotoStudio 最接近的「同一生态位」是 Agent/MCP 原生修图**：一类是「给 PS/Lightroom/ComfyUI 当遥控器」或生成/工具盒子（photoshop-mcp、lightroom-mcp/agent、comfyui-mcp、mcp-image、rawroom、MTools、dsh-image-gen）；另一类是编辑器内置 MCP（PhotoCraft、LucentEdit 等）。但**没有一个同时具备「真实图层画布 + 55 个 MCP 工具 + 可验证编辑（snapshot/diff/assert/rollback）+ 离线中文 OCR 改字/脱敏 + 配方批处理 + 极简 AI 模式 + 内置教程」**。这是 PhotoStudio 的独特组合。
 - **单项最强的开源对手**（值得学）：
   - **PhotoCraft**（★86k，Rust）：净室重写 Photoshop——图层/蒙版/调整图层/图层样式/文字/矢量/画笔/**真 PSD**，离线原生。→ 我们最该学的是 **PSD 往返与图层样式**。
   - **ComfyUI**（★153k）/ SD WebUI（★166k）/ InvokeAI（★30k）/ **Kokon**（★584，本地 GPU 一句话改图）/ **IOPaint**（★23k）/ LaMa（★10k）：本地生成式编辑与 inpainting 生态。→ 学「本地模型直连 + inpaint/扩图」。
@@ -23,7 +23,7 @@
 
 | 项目 | 星数 | 语言 | 亮点 | 与 PhotoStudio 的关系 / 可借鉴 |
 | --- | ---: | --- | --- | --- |
-| **PhotoCraft**（storytold/photocraft） | ★86,459 | Rust | 净室重写 Photoshop：图层、蒙版、调整图层、图层样式、文字、矢量、画笔、**真 PSD 文件**；原生、离线、纯 Rust | 最强的开源「PS 平替」；我们学 **PSD 往返/图层样式**；差异：无 MCP/Agent/OCR/可验证/中文 |
+| **PhotoCraft**（storytold/photocraft） | ★86,459 | Rust | 净室重写 Photoshop：图层、蒙版、调整图层、图层样式、文字、矢量、画笔、**真 PSD 文件**；原生、离线、纯 Rust | 最强的开源「PS 平替」；我们学 **PSD 往返/图层样式**；差异：无 OCR/中文/可验证闭环；**有 MCP**（`photocraft-cli mcp --headless`，UI/CLI/控制通道/MCP 同源 500+ 命令，early alpha） |
 | **Photopea**（photopea/photopea） | ★8,565 | — | 网页版 PS：零安装、PSD 兼容、图层/文字/滤镜 | 网页分发 + PSD 兼容的标杆；闭源（GitHub 仅社区） |
 | **Graphite**（GraphiteEditor/Graphite） | ★28,423 | Rust | 2D 内容创作（矢量+栅格），节点化非破坏工作流 | 可借鉴「节点式编辑/非破坏」；无 Agent/OCR |
 | **miniPaint**（viliusle/miniPaint） | ★3,541 | JS | 网页修图：图层、PSD、AI | 轻量网页路线；我们桌面优先 |
@@ -68,7 +68,7 @@
 
 | 项目 | 星数 | 语言 | 亮点 | 与 PhotoStudio 的差异 / 可借鉴 |
 | --- | ---: | --- | --- | --- |
-| **photoshop-mcp**（alisaitteke） | ★1,256 | TS | **118 个工具**控制 Photoshop（Cursor/Claude/自定义 LLM） | 遥控 PS；需装 PS。我们自带画布/离线/可验证/中文 |
+| **photoshop-mcp**（alisaitteke） | ★1,256 | TS | **132 个工具**（115 原子 + 17 一步配方）控制 Photoshop（Cursor/Claude/自定义 LLM） | 遥控 PS；需装 PS。我们自带画布/离线/可验证/中文 |
 | **photoshop-python-api-mcp-server**（loonghao） | ★369 | Python | 通过 photoshop-python-api 控制 PS | 同上 |
 | **lightroom-mcp**（Automaat） | ★323 | Lua | Lightroom Classic MCP（调色/蒙版/导出） | 遥控 LR；我们无 RAW |
 | **lightroom-agent**（fadedDexofan） | ★15 | Lua | LrC 里选片/调色/蒙版/导出，**在 Lightroom 渲染结果上验证** | 「验证」思路相近；仅 Lightroom 生态 |
@@ -110,3 +110,10 @@
 - AI 本地编辑/生成：<https://github.com/Comfy-Org/ComfyUI> · <https://github.com/AUTOMATIC1111/stable-diffusion-webui> · <https://github.com/lllyasviel/Fooocus> · <https://github.com/invoke-ai/InvokeAI> · <https://github.com/Sanster/IOPaint> · <https://github.com/advimman/lama> · <https://github.com/GabrieleLozupone/kokon> · <https://github.com/upscayl/upscayl> · <https://github.com/TencentARC/GFPGAN> · <https://github.com/sczhou/CodeFormer> · <https://github.com/danielgatis/rembg> · <https://github.com/imgly/background-removal-js> · <https://github.com/zyddnys/manga-image-translator> · <https://github.com/Zeyi-Lin/HivisionIDPhotos> · <https://github.com/aoguai/LiYing>
 - 照片管理/选片：<https://github.com/immich-app/immich> · <https://github.com/photoprism/photoprism> · <https://github.com/LibrePhotos/librephotos> · <https://github.com/ncoevoet/facet>
 - MCP/Agent 原生：<https://github.com/alisaitteke/photoshop-mcp> · <https://github.com/loonghao/photoshop-python-api-mcp-server> · <https://github.com/Automaat/lightroom-mcp> · <https://github.com/fadedDexofan/lightroom-agent> · <https://github.com/artokun/comfyui-mcp> · <https://github.com/shinpr/mcp-image> · <https://github.com/Tanvir-Chowdhury/LucentEdit> · <https://github.com/HelpFreedom/slojka> · <https://github.com/lostsh/rawroom> · <https://github.com/HG-ha/MTools> · <https://github.com/shanliuling/dsh-image-gen> · <https://github.com/sungwsx/photostudio>
+
+---
+
+## 7. 勘误（2026-12-28 交叉核对后修订）
+
+- PhotoCraft 并非「无 MCP/Agent」：其 README 明确提供 MCP server（`photocraft-cli mcp --headless`）、CLI 与 loopback 控制通道，与 UI 共用 500+ 命令；已改正第 0 节与第 1 节表格。
+- photoshop-mcp 工具数按 README 现为 **132 个**（115 原子 + 17 一步配方），原文「118 个」为旧数，已改正。
